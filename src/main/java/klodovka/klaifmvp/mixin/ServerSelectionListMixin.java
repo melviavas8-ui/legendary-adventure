@@ -27,11 +27,9 @@ public abstract class ServerSelectionListMixin {
     private Collection<Entry> daamky$addSections(Collection<Entry> entries) {
         ServerSelectionList serverSelectionList = (ServerSelectionList) (Object) (Object) this;
         ((List) entries).addAll(0, List.of(
-            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("Лучший ХВХ сервер", "phb.bravohvh.fun", Type.OTHER)), 
-            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("ReallyWorld", ServerRedirects.reallyworldEndpoint(), Type.OTHER)), 
-            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("mc.holyworld.ru", "mc.holyworld.ru", Type.OTHER)), 
-            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("mc.spookytime.net", "mc.spookytime.net", Type.OTHER)), 
-            new ServerGroupHeader("Остальные сервера")));
+            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("Дуэли", "mc.skytime.su", Type.OTHER)), 
+            new FeaturedServerEntry(serverSelectionList, this.screen, new ServerData("Спуки", "spookytime.net", Type.OTHER)), 
+            new ServerGroupHeader("Твои сервера:")));
         return entries;
     }
 }

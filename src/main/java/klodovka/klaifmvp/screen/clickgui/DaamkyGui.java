@@ -1438,69 +1438,79 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
     }
 
     private void modules() {
-        this.ui.box(88.0F, 12.0F, 356.0F, 644.0F, 18.0F, 150994943, 0);
-        String var1 = CATEGORIES[this.page].title;
-        var modules = this.features();
-        this.ui.text(var1, 104.0F, 41.0F, 20.0F, 600, -1);
-        this.ui.text(modules.size() + " модулей", 112.0F + ClickGuiCanvas.measure(var1, 20.0F, 600), 44.0F, 13.0F, 400, 1728053247);
-        float var3 = this.ui.anim("search", "focus", this.inputOwner == this ? 1.0F : 0.0F);
-        this.ui.box(100.0F, 64.0F, 332.0F, 34.0F, 12.0F, 855638016, this.ui.accent(0.55F * var3));
-        this.ui.icon(IconFonts.OUTLINE_FONT, "1", 112.0F, 73.5F, 15.0F, 15.0F, 1946157055);
-        this.ui.label(
-            this.query.isEmpty() ? "Поиск модуля" : this.query + (this.inputOwner == this ? "|" : ""), 
-            135.0F, 
-            81.0F, 
-            13.0F, 
-            400, 
-            this.query.isEmpty() ? 1728053247 : -1, 
-            220.0F);
-        this.ui.box(379.0F, 72.0F, 45.0F, 18.0F, 6.0F, 352321535, 0);
-        this.ui.center("Ctrl F", 379.0F, 81.0F, 45.0F, 11.0F, 500, 1946157055);
-        this.ui.action(100.0F, 64.0F, 332.0F, 34.0F, () -> this.edit(this, () -> this.query, query -> {
+        // Daamky's module browser: compact three-column cards inspired by the
+        // reference layouts, while retaining the existing Module/Setting API.
+        List<Module> modules = this.features();
+        this.ui.box(190.0F, 12.0F, 863.0F, 644.0F, 18.0F, 150994943, 0);
+
+        this.ui.text("Daamky modules", 214.0F, 39.0F, 20.0F, 600, -1);
+        this.ui.text(modules.size() + " modules", 214.0F, 57.0F, 11.0F, 400, 1644167167);
+
+        float searchFocus = this.ui.anim("search", "focus", this.inputOwner == this ? 1.0F : 0.0F);
+        this.ui.box(430.0F, 22.0F, 410.0F, 34.0F, 10.0F, 855638016, this.ui.accent(0.55F * searchFocus));
+        this.ui.icon(IconFonts.OUTLINE_FONT, "1", 443.0F, 31.5F, 15.0F, 15.0F, 1946157055);
+        this.ui.label(this.query.isEmpty() ? "Search modules" : this.query + (this.inputOwner == this ? "|" : ""),
+            466.0F, 39.0F, 13.0F, 400, this.query.isEmpty() ? 1728053247 : -1, 330.0F);
+        this.ui.action(430.0F, 22.0F, 410.0F, 34.0F, () -> this.edit(this, () -> this.query, query -> {
             this.query = query;
             this.targetScroll[0] = 0.0F;
         }));
-        this.maximum[0] = Math.max(0, modules.size() * 54 - 4 - 536);
+        this.ui.box(858.0F, 22.0F, 42.0F, 34.0F, 10.0F, 855638016, 0);
+        this.ui.center("All", 858.0F, 39.0F, 42.0F, 12.0F, 500, -1);
+        this.ui.action(858.0F, 22.0F, 42.0F, 34.0F, () -> {
+            this.query = "";
+            this.targetScroll[0] = 0.0F;
+        });
+
+        int columns = 3;
+        float left = 210.0F;
+        float gap = 10.0F;
+        float cardWidth = 270.0F;
+        float cardHeight = 48.0F;
+        float rowGap = 9.0F;
+        int rows = (modules.size() + columns - 1) / columns;
+        float viewportHeight = 574.0F;
+        this.maximum[0] = Math.max(0.0F, rows * (cardHeight + rowGap) - rowGap - viewportHeight);
         this.targetScroll[0] = Math.clamp(this.targetScroll[0], 0.0F, this.maximum[0]);
-        this.ui.clip(100.0F, 104.0F, 332.0F, 540.0F);
+        this.ui.clip(204.0F, 70.0F, 836.0F, viewportHeight);
         for (int index = 0; index < modules.size(); index++) {
-            Module module = (Module) modules.get(index);
-            float var6 = 108 + index * 54 - this.scroll[0];
-            if (!(var6 + 50.0F < 108.0F) && !(var6 > 644.0F)) {
-                float var7 = ClickGuiAnimation.revealProgress(this.pageTime, Math.min(index, 9), 0.022F, 0.32F);
-                float var15 = var6 + (1.0F - var7) * 12.0F;
-                float alpha = this.ui.alpha;
-                this.ui.alpha *= var7;
-                float var9 = this.ui.anim(module, "selected", this.selected == module ? 1.0F : 0.0F);
-                float var10 = this.ui.hover(module, 100.0F, var15, 332.0F, 50.0F);
-                float var11 = this.ui.anim(module, "enabled", module.isEnabled() ? 1.0F : 0.0F);
-                this.ui.box(100.0F, var15, 332.0F, 50.0F, 13.0F, (int) (20.0F * var9 + 9.0F * var10) << 24 | 16777215, 0);
-                this.ui.selectionOutline(100.0F, var15, 332.0F, 50.0F, 13.0F, var9);
-                this.ui.circle(117.0F, var15 + 25.0F, 6.0F, Colors.lerp(1728053247, this.ui.accent, var11));
-                this.ui.label(module.getName(), 130.0F, var15 + 16.5F, 14.0F, 500, Colors.lerp(-1275068417, -1, var11), 238.0F);
-                this.ui.label(
-                    Translations.featureDescription(module.getDescription()), 
-                    130.0F, 
-                    var15 + 35.0F, 
-                    12.0F, 
-                    400, 
-                    1644167167, 
-                    238.0F);
-                this.ui.hit(100.0F, var15, 278.0F, 50.0F, var2x -> {
-                    if (var2x == 1 || var2x == 3) {
-                        this.selectFeature(module);
-                    } else if (var2x == 2 && module.supportsBinds()) {
-                        this.bind(module, module::setBind);
-                    }
-                });
-                if (module.isToggleable()) {
-                    this.ui.toggle(module, module.isEnabled(), 388.0F, var15 + 16.0F, 32.0F, 18.0F, module::toggle);
-                }
-                this.ui.alpha = alpha;
+            Module module = modules.get(index);
+            int column = index % columns;
+            int row = index / columns;
+            float x = left + column * (cardWidth + gap);
+            float y = 76.0F + row * (cardHeight + rowGap) - this.scroll[0];
+            if (y + cardHeight < 70.0F || y > 644.0F) continue;
+
+            float reveal = ClickGuiAnimation.revealProgress(this.pageTime, Math.min(index, 12), 0.012F, 0.28F);
+            float drawY = y + (1.0F - reveal) * 8.0F;
+            float oldAlpha = this.ui.alpha;
+            this.ui.alpha *= reveal;
+            float selectedProgress = this.ui.anim(module, "selected", this.selected == module ? 1.0F : 0.0F);
+            float hover = this.ui.hover(module, x, drawY, cardWidth, cardHeight);
+            float enabled = this.ui.anim(module, "enabled", module.isEnabled() ? 1.0F : 0.0F);
+            this.ui.box(x, drawY, cardWidth, cardHeight, 11.0F,
+                Colors.lerp(0x17191E, this.ui.accent(0.15F), Math.max(selectedProgress, hover * 0.45F)),
+                selectedProgress > 0.01F ? this.ui.accent(0.55F * selectedProgress) : 0);
+            this.ui.circle(x + 15.0F, drawY + 24.0F, 4.0F, Colors.lerp(0xFF626A73, this.ui.accent, enabled));
+            this.ui.label(module.getName(), x + 27.0F, drawY + 20.0F, 13.0F, 500,
+                Colors.lerp(0xFF9AA0A8, -1, enabled), cardWidth - 86.0F);
+            if (module.supportsBinds() && module.getBind().isBound()) {
+                String bindText = Translations.bindCombination(module.getBind().getDisplayValue());
+                this.ui.box(x + cardWidth - 79.0F, drawY + 14.0F, 43.0F, 20.0F, 6.0F, 0x30363D, 0);
+                this.ui.center(bindText, x + cardWidth - 79.0F, drawY + 24.0F, 43.0F, 10.0F, 500, 1946157055);
             }
+            this.ui.hit(x, drawY, cardWidth - 42.0F, cardHeight, button -> {
+                if (button == 1 || button == 3) this.selectFeature(module);
+                else if (button == 2 && module.supportsBinds()) this.bind(module, module::setBind);
+            });
+            if (module.isToggleable()) {
+                this.ui.toggle(module, module.isEnabled(), x + cardWidth - 36.0F, drawY + 15.0F,
+                    27.0F, 17.0F, module::toggle);
+            }
+            this.ui.alpha = oldAlpha;
         }
         this.ui.unclip();
-        this.scrollbar(438.0F, 108.0F, 536.0F, 0);
+        this.scrollbar(1046.0F, 76.0F, viewportHeight, 0);
         if (this.selected != null) {
             try (Scope scope = this.ui.reveal(this.inspectorProgress, 10.0F)) {
                 this.inspector();
@@ -1547,6 +1557,8 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
     }
 
     private void rail() {
+        if (this.page >= CATEGORIES.length) {
+
         this.ui.box(12.0F, 12.0F, 64.0F, 644.0F, 18.0F, 184549375, 0);
         this.ui.logo(31.0F, 26.0F, 26.0F, 22.5789F);
         float var1 = this.page == PROFILE ? 605.0F : (this.page == CONFIGS ? 558.0F : 74.57895F + 50 * this.page);
@@ -1582,8 +1594,49 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
         }
         this.ui.avatar(25.0F, 608.0F, 38.0F, 12.0F);
         this.ui.action(22.0F, 605.0F, 44.0F, 44.0F, () -> this.switchPage(PROFILE));
-    }
+    
+            return;
+        }
 
+        // Text navigation keeps categories discoverable instead of icon-only.
+        this.ui.box(12.0F, 12.0F, 166.0F, 644.0F, 17.0F, 184549375, 0);
+        this.ui.logo(28.0F, 25.0F, 24.0F, 20.8F);
+        this.ui.text("Daamky", 60.0F, 39.0F, 15.0F, 600, -1);
+        this.ui.text("CLIENT", 27.0F, 77.0F, 10.0F, 600, 0xFF777D86);
+        for (int index = 0; index < CATEGORIES.length; index++) {
+            final int page = index;
+            float y = 91.0F + index * 43.0F;
+            float active = this.ui.anim("nav:" + index, "selected", this.page == index ? 1.0F : 0.0F);
+            float hover = this.ui.hover("nav:" + index, 22.0F, y, 146.0F, 36.0F);
+            this.ui.box(22.0F, y, 146.0F, 36.0F, 9.0F,
+                Colors.lerp(0x00000000, this.ui.accent(0.20F), Math.max(active, hover * 0.35F)),
+                active > 0.01F ? this.ui.accent(0.35F * active) : 0);
+            this.ui.icon(IconFonts.FILLED_FONT, CATEGORIES[index].icon, 34.0F, y + 10.0F, 16.0F, 16.0F,
+                Colors.lerp(0xFF9298A1, this.ui.accent, active));
+            this.ui.label(CATEGORIES[index].title, 59.0F, y + 22.0F, 13.0F, active > 0.5F ? 600 : 400,
+                Colors.lerp(0xFFB3B7BE, -1, active), 96.0F);
+            this.ui.action(22.0F, y, 146.0F, 36.0F, () -> this.switchPage(page));
+        }
+        this.ui.text("WORKSPACE", 27.0F, 390.0F, 10.0F, 600, 0xFF777D86);
+        int[] pages = { AUTO_BUY, COSMETICS, CONFIGS, PROFILE };
+        String[] labels = { "Auto Buy", "Cosmetics", "Configs", "Profile" };
+        String[] icons = { "c", null, "w", "i" };
+        for (int index = 0; index < pages.length; index++) {
+            final int page = pages[index];
+            float y = 405.0F + index * 42.0F;
+            float active = this.ui.anim("workspace:" + page, "selected", this.page == page ? 1.0F : 0.0F);
+            this.ui.box(22.0F, y, 146.0F, 35.0F, 9.0F,
+                Colors.lerp(0x00000000, this.ui.accent(0.20F), active), 0);
+            if (icons[index] != null) this.ui.icon(IconFonts.FILLED_FONT, icons[index], 34.0F, y + 10.0F, 15.0F, 15.0F,
+                Colors.lerp(0xFF9298A1, this.ui.accent, active));
+            else this.ui.imageTint("cosmetic-hat-mask.svg", 34.0F, y + 10.0F, 15.0F, 15.0F,
+                Colors.lerp(0xFF9298A1, this.ui.accent, active));
+            this.ui.label(labels[index], 59.0F, y + 22.0F, 13.0F, 400, Colors.lerp(0xFFB3B7BE, -1, active), 96.0F);
+            this.ui.action(22.0F, y, 146.0F, 35.0F, () -> this.switchPage(page));
+        }
+        this.ui.avatar(27.0F, 606.0F, 34.0F, 12.0F);
+    
+    }
     private void setAutoBuyParser(boolean parserEnabled) {
         AutoBuyConfig.cfg().setParserEnabled(parserEnabled);
         if (parserEnabled) {
@@ -2020,6 +2073,9 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
         this.ui.icon(IconFonts.FILLED_FONT, CATEGORIES[this.page].icon, 490.0F, 46.0F, 20.0F, 20.0F, this.ui.accent);
         this.ui.label(this.selected.getName(), 536.0F, 45.0F, 22.0F, 600, -1, 310.0F);
         this.ui.label(Translations.featureDescription(this.selected.getDescription()), 536.0F, 69.0F, 13.0F, 400, 1946157055, 310.0F);
+        this.ui.box(1002.0F, 38.0F, 29.0F, 29.0F, 8.0F, 0x30363D, 0);
+        this.ui.center("×", 1002.0F, 52.5F, 29.0F, 18.0F, 500, -1);
+        this.ui.action(1002.0F, 38.0F, 29.0F, 29.0F, () -> this.selected = null);
         if (this.selected.supportsBinds()) {
             String var1 = this.captureOwner == this.selected ? "..." : (this.selected.getBind()
                 .isBound() ? this.selected.getBind()
