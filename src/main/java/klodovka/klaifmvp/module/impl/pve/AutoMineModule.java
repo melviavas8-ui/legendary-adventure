@@ -1048,7 +1048,7 @@ public final class AutoMineModule extends AutomationModule {
         } catch (RuntimeException | LinkageError failure) {
         }
         if (client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         if (this.openedDepositContainer && client.player != null && client.player.containerMenu != client.player.inventoryMenu) {
             client.player.closeContainer();

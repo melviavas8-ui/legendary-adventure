@@ -198,7 +198,7 @@ public final class AmbienceRenderer {
             return textureTarget;
         } else {
             if (textureTarget != null) {
-                textureTarget.deklaifmvpBuffers();
+                textureTarget.destroyBuffers();
             }
             return new TextureTarget(var1, renderTarget.width, renderTarget.height, WorldPipelines.EFFECT_FORMAT, null);
         }
@@ -556,15 +556,15 @@ public final class AmbienceRenderer {
         }
         this.snowStarted = 0L;
         if (this.scene != null) {
-            this.scene.deklaifmvpBuffers();
+            this.scene.destroyBuffers();
             this.scene = null;
         }
         if (this.atmosphere != null) {
-            this.atmosphere.deklaifmvpBuffers();
+            this.atmosphere.destroyBuffers();
             this.atmosphere = null;
         }
         if (this.blur != null) {
-            this.blur.deklaifmvpBuffers();
+            this.blur.destroyBuffers();
             this.blur = null;
         }
         if (this.horizontal != null) {

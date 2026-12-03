@@ -192,7 +192,7 @@ public final class WebBreaker {
     }
 
     private boolean tryBreak(BlockPos pos, WebState webState, int lastBreakTick) {
-        if (this.mc.gameMode == null || this.mc.gameMode.isDeklaifmvping()) {
+        if (this.mc.gameMode == null || this.mc.gameMode.isDestroying()) {
             return false;
         } else if (this.lastBreakTick == lastBreakTick) {
             return false;
@@ -204,7 +204,7 @@ public final class WebBreaker {
                 this.lastBreakTick = lastBreakTick;
                 LocalPlayer player = this.mc.player;
                 if (!pos.equals(this.abortedPos)) {
-                    player.connection.send(new ServerboundPlayerActionPacket(Action.ABORT_DEKLAIFMVP_BLOCK, pos, Direction.DOWN, 0));
+                    player.connection.send(new ServerboundPlayerActionPacket(Action.ABORT_DESTROY_BLOCK, pos, Direction.DOWN, 0));
                     if (!pos.equals(this.abortedPos)) {
                         return false;
                     }
@@ -212,7 +212,7 @@ public final class WebBreaker {
                 this.pendingStopSequence = -1;
                 try {
                     ((GameModeBlockAccessor) this.mc.gameMode).daamky$startPrediction(this.mc.level, var3x -> {
-                        this.pendingStop = new ServerboundPlayerActionPacket(Action.STOP_DEKLAIFMVP_BLOCK, pos, direction, var3x);
+                        this.pendingStop = new ServerboundPlayerActionPacket(Action.STOP_DESTROY_BLOCK, pos, direction, var3x);
                         return this.pendingStop;
                     });
                 } finally {
@@ -381,10 +381,10 @@ public final class WebBreaker {
                 this.lastBreakTick = this.mc.player.tickCount;
             } else if (packet instanceof ServerboundPlayerActionPacket serverboundPlayerActionPacket) {
                 switch(serverboundPlayerActionPacket.getAction()) {
-                    case START_DEKLAIFMVP_BLOCK:
+                    case START_DESTROY_BLOCK:
                         this.abortedPos = null;
                         break;
-                    case ABORT_DEKLAIFMVP_BLOCK:
+                    case ABORT_DESTROY_BLOCK:
                         this.abortedPos = serverboundPlayerActionPacket.getPos().immutable();
                         break;
                     default:

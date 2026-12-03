@@ -67,7 +67,7 @@ public final class NeuroTrainer {
             var5 = process.exitValue();
         } finally {
             if (process.isAlive()) {
-                process.deklaifmvpForcibly();
+                process.destroyForcibly();
             }
         }
         return var5;
@@ -161,7 +161,7 @@ public final class NeuroTrainer {
                 }
             } finally {
                 if (process.isAlive()) {
-                    process.deklaifmvpForcibly();
+                    process.destroyForcibly();
                 }
             }
         } catch (Exception failure3) {

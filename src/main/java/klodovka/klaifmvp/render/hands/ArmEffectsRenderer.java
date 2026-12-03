@@ -117,9 +117,9 @@ public final class ArmEffectsRenderer {
         }
     }
 
-    private static TextureTarget deklaifmvp(TextureTarget textureTarget) {
+    private static TextureTarget destroy(TextureTarget textureTarget) {
         if (textureTarget != null) {
-            textureTarget.deklaifmvpBuffers();
+            textureTarget.destroyBuffers();
         }
         return null;
     }
@@ -227,7 +227,7 @@ public final class ArmEffectsRenderer {
             (textureTarget.getDepthTexture() == null ? gpuFormat != null : textureTarget.getDepthTexture()
             .getFormat() != gpuFormat)) {
             if (textureTarget != null) {
-                textureTarget.deklaifmvpBuffers();
+                textureTarget.destroyBuffers();
             }
             return new TextureTarget(var2, var3, var4, gpuFormat2, gpuFormat);
         } else {
@@ -618,11 +618,11 @@ public final class ArmEffectsRenderer {
             this.electric.close();
             this.electric = null;
         }
-        this.beforeTarget = deklaifmvp(this.beforeTarget);
-        this.maskRawTarget = deklaifmvp(this.maskRawTarget);
-        this.maskTarget = deklaifmvp(this.maskTarget);
-        this.trailA = deklaifmvp(this.trailA);
-        this.trailB = deklaifmvp(this.trailB);
+        this.beforeTarget = destroy(this.beforeTarget);
+        this.maskRawTarget = destroy(this.maskRawTarget);
+        this.maskTarget = destroy(this.maskTarget);
+        this.trailA = destroy(this.trailA);
+        this.trailB = destroy(this.trailB);
         this.blur.release();
         this.maskUniforms.close();
         this.fillUniforms.close();

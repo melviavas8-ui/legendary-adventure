@@ -110,7 +110,7 @@ public final class ClanUpgradeModule extends AutomationModule {
                 }
             } else {
                 this.rotateToward(player, Vec3.atCenterOf(pos));
-                client.gameMode.startDeklaifmvpBlock(pos, Direction.UP);
+                client.gameMode.startDestroyBlock(pos, Direction.UP);
                 this.actionCooldown.tryAcquire(enteredTick, 5L);
                 this.machine.transition(State.COOLDOWN, enteredTick);
             }

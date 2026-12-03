@@ -119,7 +119,7 @@ public final class ChickenGunRenderer implements AutoCloseable {
     public void close() {
         this.scratch.close();
         if (this.target != null) {
-            this.target.deklaifmvpBuffers();
+            this.target.destroyBuffers();
             this.target = null;
         }
         for (GpuBuffer buffer : new GpuBuffer[] { this.worldBuffer, this.actorBuffer, this.weaponBuffer, this.worldUniform, this.weaponUniform }) {
@@ -158,7 +158,7 @@ public final class ChickenGunRenderer implements AutoCloseable {
         } else {
             if (this.target == null || this.target.width != var7 || this.target.height != var8) {
                 if (this.target != null) {
-                    this.target.deklaifmvpBuffers();
+                    this.target.destroyBuffers();
                 }
                 this.target = new TextureTarget(
                     "ChickenGun 3D", 

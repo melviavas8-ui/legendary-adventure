@@ -163,7 +163,7 @@ public final class TargetMeshRenderer {
     public void release() {
         this.post.release();
         if (this.lightningMask != null) {
-            this.lightningMask.deklaifmvpBuffers();
+            this.lightningMask.destroyBuffers();
             this.lightningMask = null;
         }
         for (MeshBuffer meshBuffer : this.scratch) {
@@ -205,7 +205,7 @@ public final class TargetMeshRenderer {
             this.lightningMask.height != renderTarget.height || 
             this.lightningMask.getDepthTexture() == null != (renderTarget.getDepthTexture() == null)) {
             if (this.lightningMask != null) {
-                this.lightningMask.deklaifmvpBuffers();
+                this.lightningMask.destroyBuffers();
             }
             this.lightningMask = new TextureTarget(
                 "Target lightning glow mask", 

@@ -149,10 +149,10 @@ public final class ShaderHandsRenderer implements AutoCloseable {
     private void releaseGlass() {
         this.releaseGlassBlur();
         if (this.worldScene != null) {
-            this.worldScene.deklaifmvpBuffers();
+            this.worldScene.destroyBuffers();
         }
         if (this.glassScene != null) {
-            this.glassScene.deklaifmvpBuffers();
+            this.glassScene.destroyBuffers();
         }
         this.worldScene = this.glassScene = null;
         this.worldReady = false;
@@ -306,10 +306,10 @@ public final class ShaderHandsRenderer implements AutoCloseable {
 
     private void releaseGlassBlur() {
         if (this.glassBlurA != null) {
-            this.glassBlurA.deklaifmvpBuffers();
+            this.glassBlurA.destroyBuffers();
         }
         if (this.glassBlurB != null) {
-            this.glassBlurB.deklaifmvpBuffers();
+            this.glassBlurB.destroyBuffers();
         }
         if (this.glassBlurData != null) {
             this.glassBlurData.close();
@@ -326,7 +326,7 @@ public final class ShaderHandsRenderer implements AutoCloseable {
     @Override
     public void close() {
         if (this.singleHandDepth != null) {
-            this.singleHandDepth.deklaifmvpBuffers();
+            this.singleHandDepth.destroyBuffers();
         }
         if (this.maskData != null) {
             this.maskData.close();
@@ -336,22 +336,22 @@ public final class ShaderHandsRenderer implements AutoCloseable {
         this.trail.close();
         this.releaseGlass();
         if (this.scene != null) {
-            this.scene.deklaifmvpBuffers();
+            this.scene.destroyBuffers();
         }
         if (this.uniform != null) {
             this.uniform.close();
         }
         if (this.distanceA != null) {
-            this.distanceA.deklaifmvpBuffers();
+            this.distanceA.destroyBuffers();
         }
         if (this.distanceB != null) {
-            this.distanceB.deklaifmvpBuffers();
+            this.distanceB.destroyBuffers();
         }
         if (this.tiles != null) {
-            this.tiles.deklaifmvpBuffers();
+            this.tiles.destroyBuffers();
         }
         if (this.tileBand != null) {
-            this.tileBand.deklaifmvpBuffers();
+            this.tileBand.destroyBuffers();
         }
         this.tiles = this.tileBand = null;
         this.scene = this.distanceA = this.distanceB = null;

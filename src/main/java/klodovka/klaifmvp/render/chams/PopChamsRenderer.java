@@ -62,7 +62,7 @@ public final class PopChamsRenderer {
 
     public void release() {
         if (this.maskBuffer != null) {
-            this.maskBuffer.deklaifmvpBuffers();
+            this.maskBuffer.destroyBuffers();
             this.maskBuffer = null;
         }
         this.composite.release();
@@ -133,7 +133,7 @@ public final class PopChamsRenderer {
         }
         if (this.maskBuffer == null || this.maskBuffer.width != var2 || this.maskBuffer.height != var3) {
             if (this.maskBuffer != null) {
-                this.maskBuffer.deklaifmvpBuffers();
+                this.maskBuffer.destroyBuffers();
             }
             this.maskBuffer = new TextureTarget("daamky-popchams-mask", var2, var3, GpuFormat.RGBA8_UNORM, null);
         }

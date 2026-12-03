@@ -63,7 +63,7 @@ public final class NoClipModule extends Module {
 
     private int bobTicks;
 
-    public final BooleanSetting deklaifmvpBlocks;
+    public final BooleanSetting destroyBlocks;
 
     private int swappedInventorySlot;
 
@@ -149,7 +149,7 @@ public final class NoClipModule extends Module {
             client.player.fallDistance = 0.0;
         }
         if (client.gameMode != null && this.currentTarget != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         this.restoreTool();
         this.currentTarget = null;
@@ -196,7 +196,7 @@ public final class NoClipModule extends Module {
 
     private void handleBlockDrill(Minecraft client, LocalPlayer player, ClientLevel level) {
         if (client.gameMode instanceof MultiPlayerGameMode) {
-            ((GameModeBlockAccessor) client.gameMode).setDeklaifmvpDelay(0);
+            ((GameModeBlockAccessor) client.gameMode).setDestroyDelay(0);
         }
         Vec2 moveVector = player.input.getMoveVector();
         boolean var5 = moveVector.lengthSquared() > 0.0F;
@@ -247,7 +247,7 @@ public final class NoClipModule extends Module {
         }
         if (pos == null) {
             if (this.currentTarget != null) {
-                client.gameMode.stopDeklaifmvpBlock();
+                client.gameMode.stopDestroyBlock();
                 this.currentTarget = null;
                 this.restoreTool();
             }
@@ -259,12 +259,12 @@ public final class NoClipModule extends Module {
             Direction hitDirection = this.getHitDirection(level, player, pos);
             if (!pos.equals(this.currentTarget)) {
                 if (this.currentTarget != null) {
-                    client.gameMode.stopDeklaifmvpBlock();
+                    client.gameMode.stopDestroyBlock();
                 }
                 this.currentTarget = pos.immutable();
-                client.gameMode.startDeklaifmvpBlock(pos, hitDirection);
+                client.gameMode.startDestroyBlock(pos, hitDirection);
             }
-            client.gameMode.continueDeklaifmvpBlock(pos, hitDirection);
+            client.gameMode.continueDestroyBlock(pos, hitDirection);
             player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
             if (level.getBlockState(pos).isAir()) {
                 this.currentTarget = null;
@@ -282,11 +282,11 @@ public final class NoClipModule extends Module {
             0.05, 
             " b/t").visibleWhen(() -> this.mode.is("ReallyWorld Fly")));
         this.autoBob = this.register(new BooleanSetting("Auto Bob", true).visibleWhen(() -> this.mode.is("ReallyWorld Fly")));
-        this.deklaifmvpBlocks = this.register(new BooleanSetting("Deklaifmvp Blocks", true).visibleWhen(() -> this.mode.is("ReallyWorld")));
+        this.destroyBlocks = this.register(new BooleanSetting("Destroy Blocks", true).visibleWhen(() -> this.mode.is("ReallyWorld")));
         this.headDrill = this.register(new BooleanSetting("Drill Head", true).visibleWhen(() -> this.mode.is("ReallyWorld") && 
-            this.deklaifmvpBlocks.getValue()));
+            this.destroyBlocks.getValue()));
         this.autoTool = this.register(new BooleanSetting("Auto Tool", true).visibleWhen(() -> this.mode.is("ReallyWorld") && 
-            this.deklaifmvpBlocks.getValue()));
+            this.destroyBlocks.getValue()));
         this.drillRange = this.register(new NumberSetting(
             "Drill Distance", 
             0.7, 
@@ -294,7 +294,7 @@ public final class NoClipModule extends Module {
             1.5, 
             0.1, 
             " m").visibleWhen(() -> this.mode.is("ReallyWorld") && 
-            this.deklaifmvpBlocks.getValue()));
+            this.destroyBlocks.getValue()));
         this.verticalSpeed = this.register(new NumberSetting(
             "Vertical Speed", 
             0.2, 
@@ -331,7 +331,7 @@ public final class NoClipModule extends Module {
         ClientLevel level = client.level;
         if (this.mode.is("Rw 1.21")) {
             if (this.currentTarget != null && client.gameMode != null) {
-                client.gameMode.stopDeklaifmvpBlock();
+                client.gameMode.stopDestroyBlock();
                 this.currentTarget = null;
                 this.restoreTool();
             }
@@ -343,7 +343,7 @@ public final class NoClipModule extends Module {
                 this.insideTicks = 0;
             } else if (this.mode.is("ReallyWorld Fly")) {
                 if (this.currentTarget != null && client.gameMode != null) {
-                    client.gameMode.stopDeklaifmvpBlock();
+                    client.gameMode.stopDestroyBlock();
                     this.currentTarget = null;
                     this.restoreTool();
                 }
@@ -394,7 +394,7 @@ public final class NoClipModule extends Module {
             } else if (this.mode.is("Vanilla")) {
                 this.bobTicks = 0;
                 if (this.currentTarget != null && client.gameMode != null) {
-                    client.gameMode.stopDeklaifmvpBlock();
+                    client.gameMode.stopDestroyBlock();
                     this.currentTarget = null;
                     this.restoreTool();
                 }
@@ -415,11 +415,11 @@ public final class NoClipModule extends Module {
             } else {
                 this.bobTicks = 0;
                 player.noPhysics = false;
-                if (this.deklaifmvpBlocks.getValue() && client.gameMode != null) {
+                if (this.destroyBlocks.getValue() && client.gameMode != null) {
                     this.handleBlockDrill(client, player, level);
                 } else {
                     if (this.currentTarget != null) {
-                        client.gameMode.stopDeklaifmvpBlock();
+                        client.gameMode.stopDestroyBlock();
                         this.currentTarget = null;
                         this.restoreTool();
                     }
@@ -478,7 +478,7 @@ public final class NoClipModule extends Module {
 
     private BlockPos getValidDrillBlock(ClientLevel level, BlockPos pos) {
         BlockState blockState = level.getBlockState(pos);
-        return !blockState.isAir() && !blockState.liquid() && !(blockState.getDeklaifmvpSpeed(level, pos) < 0.0F) ? pos : null;
+        return !blockState.isAir() && !blockState.liquid() && !(blockState.getDestroySpeed(level, pos) < 0.0F) ? pos : null;
     }
 
     @Subscribe
@@ -532,9 +532,9 @@ public final class NoClipModule extends Module {
         for (int index = 0; index < 9; index++) {
             ItemStack item = player.getInventory().getItem(index);
             if (!item.isEmpty()) {
-                float deklaifmvpSpeed = item.getDeklaifmvpSpeed(blockState);
-                if (deklaifmvpSpeed > var4) {
-                    var4 = deklaifmvpSpeed;
+                float destroySpeed = item.getDestroySpeed(blockState);
+                if (destroySpeed > var4) {
+                    var4 = destroySpeed;
                     var3 = index;
                 }
             }
@@ -556,9 +556,9 @@ public final class NoClipModule extends Module {
             for (int index2 = 9; index2 < 36; index2++) {
                 ItemStack item2 = player.getInventory().getItem(index2);
                 if (!item2.isEmpty()) {
-                    float deklaifmvpSpeed2 = item2.getDeklaifmvpSpeed(blockState);
-                    if (deklaifmvpSpeed2 > var4) {
-                        var4 = deklaifmvpSpeed2;
+                    float destroySpeed2 = item2.getDestroySpeed(blockState);
+                    if (destroySpeed2 > var4) {
+                        var4 = destroySpeed2;
                         swappedInventorySlot = index2;
                     }
                 }

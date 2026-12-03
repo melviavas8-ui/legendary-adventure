@@ -159,10 +159,10 @@ final class HandHistoryBuffer implements AutoCloseable {
     @Override
     public void close() {
         if (this.previous != null) {
-            this.previous.deklaifmvpBuffers();
+            this.previous.destroyBuffers();
         }
         if (this.next != null) {
-            this.next.deklaifmvpBuffers();
+            this.next.destroyBuffers();
         }
         if (this.data != null) {
             this.data.close();

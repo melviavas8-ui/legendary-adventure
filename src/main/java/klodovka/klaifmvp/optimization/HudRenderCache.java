@@ -140,7 +140,7 @@ public final class HudRenderCache {
         suppressLiveParts = false;
         lastRefresh = 0L;
         if (target != null) {
-            target.deklaifmvpBuffers();
+            target.destroyBuffers();
             target = null;
         }
     }

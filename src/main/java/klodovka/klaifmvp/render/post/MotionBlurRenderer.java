@@ -92,7 +92,7 @@ public final class MotionBlurRenderer {
 
     public void release() {
         if (this.sceneCopy != null) {
-            this.sceneCopy.deklaifmvpBuffers();
+            this.sceneCopy.destroyBuffers();
         }
         this.sceneCopy = null;
         this.hasCameraRotation = false;
@@ -114,7 +114,7 @@ public final class MotionBlurRenderer {
     private void ensure(int var1, int var2) {
         if (this.sceneCopy == null || this.sceneCopy.width != var1 || this.sceneCopy.height != var2) {
             if (this.sceneCopy != null) {
-                this.sceneCopy.deklaifmvpBuffers();
+                this.sceneCopy.destroyBuffers();
             }
             this.sceneCopy = new TextureTarget("daamky-motion-blur-scene", var1, var2, WorldPipelines.EFFECT_FORMAT, null);
             this.hasCameraRotation = false;

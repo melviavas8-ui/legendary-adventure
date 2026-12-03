@@ -405,7 +405,7 @@ public final class BaseFinderModule extends AutomationModule {
         } catch (RuntimeException | LinkageError failure) {
         }
         if (client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         this.scanner.reset();
         this.machine.reset(this.tick);

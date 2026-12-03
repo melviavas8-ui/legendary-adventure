@@ -181,9 +181,9 @@ public final class AutoToolModule extends Module {
         for (int index2 = 0; index2 < var9; index2++) {
             ItemStack stack2 = (ItemStack) intFunction.apply(index2);
             if (!stack2.isEmpty()) {
-                float deklaifmvpSpeed = stack2.getDeklaifmvpSpeed(blockState);
-                if (deklaifmvpSpeed > var11) {
-                    var11 = deklaifmvpSpeed;
+                float destroySpeed = stack2.getDestroySpeed(blockState);
+                if (destroySpeed > var11) {
+                    var11 = destroySpeed;
                     var10 = index2;
                 }
             }
@@ -201,7 +201,7 @@ public final class AutoToolModule extends Module {
             int bestToolSlot = findBestToolSlot(blockState, intFunction, var3);
             return !stack.isEmpty() && 
                 bestToolSlot >= 0 && 
-                stack.getDeklaifmvpSpeed(blockState) >= ((ItemStack) intFunction.apply(bestToolSlot)).getDeklaifmvpSpeed(blockState);
+                stack.getDestroySpeed(blockState) >= ((ItemStack) intFunction.apply(bestToolSlot)).getDestroySpeed(blockState);
         } else {
             return false;
         }

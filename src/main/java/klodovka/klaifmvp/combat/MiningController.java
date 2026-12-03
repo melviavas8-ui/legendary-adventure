@@ -89,7 +89,7 @@ public enum MiningController implements MinecraftAccess {
                 BlockState blockState = mc.level.getBlockState(this.miningPos);
                 if (!blockState.isAir() && !(blockState.getBlock() instanceof LiquidBlock)) {
                     GameModeBlockAccessor gameModeBlockAccessor = (GameModeBlockAccessor) mc.gameMode;
-                    float breakProgress = this.miningPos.equals(gameModeBlockAccessor.getDeklaifmvpBlockPos()) ? Mth.clamp(gameModeBlockAccessor.daamky$getDeklaifmvpProgress(), 0.0F, 1.0F) : 0.0F;
+                    float breakProgress = this.miningPos.equals(gameModeBlockAccessor.getDestroyBlockPos()) ? Mth.clamp(gameModeBlockAccessor.daamky$getDestroyProgress(), 0.0F, 1.0F) : 0.0F;
                     if (breakProgress > this.breakProgress + 1.0E-6F) {
                         this.lastProgressTick = mc.player.tickCount;
                     }
@@ -208,7 +208,7 @@ public enum MiningController implements MinecraftAccess {
     public void stopMining(Object var1) {
         if (this.currentOwner == null || this.currentOwner == var1) {
             if (this.miningPos != null && mc.gameMode != null && this.miningPlayer == mc.player && this.miningLevel == mc.level) {
-                mc.gameMode.stopDeklaifmvpBlock();
+                mc.gameMode.stopDestroyBlock();
             }
             if (this.originalSlot != -1 && mc.player != null && this.miningPlayer == mc.player) {
                 mc.player.getInventory().setSelectedSlot(this.originalSlot);
@@ -264,16 +264,16 @@ public enum MiningController implements MinecraftAccess {
             if (var2 != null) {
                 return var2;
             } else {
-                float deklaifmvpProgress = blockState.getDeklaifmvpProgress(mc.player, mc.level, pos);
-                if (deklaifmvpProgress <= 0.0F) {
+                float destroyProgress = blockState.getDestroyProgress(mc.player, mc.level, pos);
+                if (destroyProgress <= 0.0F) {
                     return Float.MAX_VALUE;
                 } else {
                     float var4 = toolSpeed(mc.player.getMainHandItem(), blockState);
                     float var5 = toolSpeed(mc.player.getInventory().getItem(findOptimalTool(blockState)), blockState);
                     if (var4 > 0.0F && var5 > 0.0F) {
-                        deklaifmvpProgress *= var5 / var4;
+                        destroyProgress *= var5 / var4;
                     }
-                    float var6 = 1.0F / deklaifmvpProgress;
+                    float var6 = 1.0F / destroyProgress;
                     BREAK_TICKS.put(blockState, var6);
                     return var6;
                 }
@@ -285,8 +285,8 @@ public enum MiningController implements MinecraftAccess {
 
     public boolean isNearlyBroken() {
         if (this.miningPos != null && mc.player != null && mc.level != null) {
-            float deklaifmvpProgress = mc.level.getBlockState(this.miningPos).getDeklaifmvpProgress(mc.player, mc.level, this.miningPos);
-            return this.breakProgress + deklaifmvpProgress >= 1.0F;
+            float destroyProgress = mc.level.getBlockState(this.miningPos).getDestroyProgress(mc.player, mc.level, this.miningPos);
+            return this.breakProgress + destroyProgress >= 1.0F;
         } else {
             return false;
         }
@@ -298,9 +298,9 @@ public enum MiningController implements MinecraftAccess {
 
     public void onActionPacket(ServerboundPlayerActionPacket serverboundPlayerActionPacket) {
         switch(serverboundPlayerActionPacket.getAction()) {
-            case START_DEKLAIFMVP_BLOCK:
-            case ABORT_DEKLAIFMVP_BLOCK:
-            case STOP_DEKLAIFMVP_BLOCK:
+            case START_DESTROY_BLOCK:
+            case ABORT_DESTROY_BLOCK:
+            case STOP_DESTROY_BLOCK:
                 this.lastAction = serverboundPlayerActionPacket.getAction();
                 this.lastActionPos = serverboundPlayerActionPacket.getPos();
         }
@@ -362,23 +362,23 @@ public enum MiningController implements MinecraftAccess {
                         }
                         MultiPlayerGameMode multiPlayerGameMode = mc.gameMode;
                         GameModeBlockAccessor gameModeBlockAccessor = (GameModeBlockAccessor) multiPlayerGameMode;
-                        boolean var18 = gameModeBlockAccessor.daamky$isDeklaifmvping() && 
-                            this.miningPos.equals(gameModeBlockAccessor.getDeklaifmvpBlockPos());
+                        boolean var18 = gameModeBlockAccessor.daamky$isDestroying() && 
+                            this.miningPos.equals(gameModeBlockAccessor.getDestroyBlockPos());
                         try {
                             this.lastMiningTick = mc.player.tickCount;
                             this.currentState = State.MINING;
-                            if (multiPlayerGameMode.continueDeklaifmvpBlock(this.miningPos, direction)) {
+                            if (multiPlayerGameMode.continueDestroyBlock(this.miningPos, direction)) {
                                 mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                             }
                             if (!var18) {
                                 this.actionStartTick = mc.player.tickCount;
                                 this.currentState = State.AIMING;
-                            } else if (!gameModeBlockAccessor.daamky$isDeklaifmvping() || mc.level.getBlockState(this.miningPos).isAir()) {
+                            } else if (!gameModeBlockAccessor.daamky$isDestroying() || mc.level.getBlockState(this.miningPos).isAir()) {
                                 this.currentState = State.BROKEN;
                             }
                         } catch (UnsupportedOperationException failure) {
                             try {
-                                if (multiPlayerGameMode.deklaifmvpBlock(this.miningPos)) {
+                                if (multiPlayerGameMode.destroyBlock(this.miningPos)) {
                                     mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                                 }
                             } catch (RuntimeException failure2) {
@@ -396,7 +396,7 @@ public enum MiningController implements MinecraftAccess {
     }
 
     private static float toolSpeed(ItemStack stack, BlockState blockState) {
-        float var2 = stack.isEmpty() ? 1.0F : stack.getDeklaifmvpSpeed(blockState);
+        float var2 = stack.isEmpty() ? 1.0F : stack.getDestroySpeed(blockState);
         if (var2 > 1.0F) {
             ResourceKey resourceKey = Attributes.MINING_EFFICIENCY.unwrapKey().orElseThrow();
             for (Holder holder : stack.getEnchantments().keySet()) {

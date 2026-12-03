@@ -18,7 +18,7 @@ final class SceneCapture {
 
     void release() {
         if (this.copy != null) {
-            this.copy.deklaifmvpBuffers();
+            this.copy.destroyBuffers();
             this.copy = null;
         }
     }
@@ -28,7 +28,7 @@ final class SceneCapture {
         if (renderTarget != null && renderTarget.getColorTexture() != null && renderTarget.getColorTextureView() != null) {
             if (this.copy == null || this.copy.width != renderTarget.width || this.copy.height != renderTarget.height) {
                 if (this.copy != null) {
-                    this.copy.deklaifmvpBuffers();
+                    this.copy.destroyBuffers();
                 }
                 this.copy = new TextureTarget(this.label, renderTarget.width, renderTarget.height, GpuFormat.RGBA8_UNORM, null);
             }

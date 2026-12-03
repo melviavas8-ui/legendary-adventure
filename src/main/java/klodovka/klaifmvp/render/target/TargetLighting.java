@@ -212,7 +212,7 @@ public final class TargetLighting {
         this.count = 0;
         this.grid.clear();
         if (this.scene != null) {
-            this.scene.deklaifmvpBuffers();
+            this.scene.destroyBuffers();
             this.scene = null;
         }
         if (this.uniforms != null) {

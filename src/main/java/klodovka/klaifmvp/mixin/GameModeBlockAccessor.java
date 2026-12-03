@@ -17,21 +17,21 @@ public interface GameModeBlockAccessor {
     @Invoker("startPrediction")
     void daamky$startPrediction(ClientLevel level, PredictiveAction predictiveAction);
 
-    @Accessor("deklaifmvpDelay")
-    void setDeklaifmvpDelay(int var1);
+    @Accessor("destroyDelay")
+    void setDestroyDelay(int var1);
 
-    @Accessor("deklaifmvpProgress")
-    float daamky$getDeklaifmvpProgress();
+    @Accessor("destroyProgress")
+    float daamky$getDestroyProgress();
 
-    @Accessor("deklaifmvpProgress")
-    void setDeklaifmvpProgress(float var1);
+    @Accessor("destroyProgress")
+    void setDestroyProgress(float var1);
 
-    @Accessor("deklaifmvpBlockPos")
-    BlockPos getDeklaifmvpBlockPos();
+    @Accessor("destroyBlockPos")
+    BlockPos getDestroyBlockPos();
 
-    @Accessor("deklaifmvpBlockPos")
-    void setDeklaifmvpBlockPos(BlockPos pos);
+    @Accessor("destroyBlockPos")
+    void setDestroyBlockPos(BlockPos pos);
 
-    @Accessor("isDeklaifmvping")
-    boolean daamky$isDeklaifmvping();
+    @Accessor("isDestroying")
+    boolean daamky$isDestroying();
 }

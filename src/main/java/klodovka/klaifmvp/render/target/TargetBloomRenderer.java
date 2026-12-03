@@ -63,11 +63,11 @@ public final class TargetBloomRenderer {
 
     void release() {
         if (this.halfA != null) {
-            this.halfA.deklaifmvpBuffers();
+            this.halfA.destroyBuffers();
             this.halfA = null;
         }
         if (this.halfB != null) {
-            this.halfB.deklaifmvpBuffers();
+            this.halfB.destroyBuffers();
             this.halfB = null;
         }
         for (GpuBuffer buffer : new GpuBuffer[] { this.horizontal, this.vertical, this.glow, this.lineHorizontal, this.lineVertical, this.lineComposite }) {

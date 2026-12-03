@@ -93,7 +93,7 @@ final class TranslationCatalog {
         Map.entry("Strength", "Сила"), 
         Map.entry("Auto Bob", "Автопокачивание"), 
         Map.entry("Auto Tool", "Автоинструмент"), 
-        Map.entry("Deklaifmvp Blocks", "Разрушать блоки"), 
+        Map.entry("Destroy Blocks", "Разрушать блоки"), 
         Map.entry("Drill Distance", "Дальность бурения"), 
         Map.entry("Drill Head", "Бурить головой"), 
         Map.entry("Eat Volume", "Громкость еды"), 

@@ -145,7 +145,7 @@ public final class BotManager {
                         if (hitResult instanceof EntityHitResult entityHitResult) {
                             botSession.gameMode.attack(botSession.player, entityHitResult.getEntity());
                         } else if (hitResult instanceof BlockHitResult blockHitResult && hitResult.getType() == Type.BLOCK) {
-                            botSession.gameMode.startDeklaifmvpBlock(blockHitResult.getBlockPos(), blockHitResult.getDirection());
+                            botSession.gameMode.startDestroyBlock(blockHitResult.getBlockPos(), blockHitResult.getDirection());
                         }
                         botSession.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                     } else if (hitResult instanceof BlockHitResult blockHitResult2 && hitResult.getType() == Type.BLOCK) {

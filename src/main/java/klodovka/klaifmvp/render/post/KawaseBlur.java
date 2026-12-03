@@ -147,7 +147,7 @@ public final class KawaseBlur {
     public void release() {
         for (TextureTarget textureTarget : this.mips) {
             if (textureTarget != null) {
-                textureTarget.deklaifmvpBuffers();
+                textureTarget.destroyBuffers();
             }
         }
         this.mips.clear();
@@ -169,7 +169,7 @@ public final class KawaseBlur {
             TextureTarget textureTarget = this.mips.get(index);
             if (textureTarget == null || textureTarget.width != var4 || textureTarget.height != var5) {
                 if (textureTarget != null) {
-                    textureTarget.deklaifmvpBuffers();
+                    textureTarget.destroyBuffers();
                 }
                 this.mips.set(index, new TextureTarget(this.name + "-mip-" + index, var4, var5, WorldPipelines.EFFECT_FORMAT, null));
             }

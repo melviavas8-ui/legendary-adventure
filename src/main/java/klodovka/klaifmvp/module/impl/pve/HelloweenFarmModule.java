@@ -79,7 +79,7 @@ public final class HelloweenFarmModule extends AutomationModule {
     public void onPacketSend(PacketSendEvent event) {
         if (event.getPacket() instanceof ServerboundPlayerActionPacket serverboundPlayerActionPacket) {
             Action action = serverboundPlayerActionPacket.getAction();
-            if (action == Action.START_DEKLAIFMVP_BLOCK || action == Action.STOP_DEKLAIFMVP_BLOCK) {
+            if (action == Action.START_DESTROY_BLOCK || action == Action.STOP_DESTROY_BLOCK) {
                 if (event.getPhase() == Phase.PRE) {
                     if (!this.issuingDig || 
                         this.target == null || 
@@ -93,7 +93,7 @@ public final class HelloweenFarmModule extends AutomationModule {
                     this.target != null && 
                     serverboundPlayerActionPacket.getPos()
                     .equals(this.target) && 
-                    (action == Action.STOP_DEKLAIFMVP_BLOCK || 
+                    (action == Action.STOP_DESTROY_BLOCK || 
                     Minecraft.getInstance().player.isCreative())) {
                     this.completed = this.target.immutable();
                 }
@@ -162,9 +162,9 @@ public final class HelloweenFarmModule extends AutomationModule {
                             if (!this.digging) {
                                 this.digging = true;
                                 this.digSince = this.tick;
-                                client.gameMode.startDeklaifmvpBlock(this.target, blockHitResult.getDirection());
+                                client.gameMode.startDestroyBlock(this.target, blockHitResult.getDirection());
                             } else {
-                                client.gameMode.continueDeklaifmvpBlock(this.target, blockHitResult.getDirection());
+                                client.gameMode.continueDestroyBlock(this.target, blockHitResult.getDirection());
                             }
                             client.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                         } finally {
@@ -224,7 +224,7 @@ public final class HelloweenFarmModule extends AutomationModule {
 
     private void stopDigging() {
         if (this.digging && Minecraft.getInstance().gameMode != null) {
-            Minecraft.getInstance().gameMode.stopDeklaifmvpBlock();
+            Minecraft.getInstance().gameMode.stopDestroyBlock();
         }
         this.digging = false;
     }

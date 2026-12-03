@@ -740,8 +740,8 @@ public final class BpFarmModule extends Module implements MinecraftAccess {
                         Vec3 vector = var9 ? Vec3.atCenterOf(pos) : Vec3.atCenterOf(burnGroundBlock).add(0.0, 0.5, 0.0);
                         this.aimAt(vector);
                         if (var9) {
-                            mc.gameMode.startDeklaifmvpBlock(pos, Direction.UP);
-                            mc.gameMode.startDeklaifmvpBlock(burnGroundBlock, Direction.UP);
+                            mc.gameMode.startDestroyBlock(pos, Direction.UP);
+                            mc.gameMode.startDestroyBlock(burnGroundBlock, Direction.UP);
                             this.player().swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                             this.level().removeBlock(pos, false);
                             this.lastBurnActionTime = lastBurnActionTime;

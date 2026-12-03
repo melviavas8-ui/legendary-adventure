@@ -50,7 +50,7 @@ public final class BorrowedHotbarSlot implements MinecraftAccess {
                     this.settleTicks = var1x ? 1 : 0;
                 });
                 if (var1 && mc.gameMode != null) {
-                    mc.gameMode.stopDeklaifmvpBlock();
+                    mc.gameMode.stopDestroyBlock();
                 }
                 return var1;
             }
@@ -79,7 +79,7 @@ public final class BorrowedHotbarSlot implements MinecraftAccess {
                 if (!var1) {
                     this.phase = Phase.HELD;
                 } else if (mc.gameMode != null) {
-                    mc.gameMode.stopDeklaifmvpBlock();
+                    mc.gameMode.stopDestroyBlock();
                 }
             } else {
                 this.phase = Phase.DONE;

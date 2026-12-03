@@ -109,7 +109,7 @@ public final class EntityMaskRenderer {
         }
         if (this.maskBuffer == null || this.maskBuffer.width != var2 || this.maskBuffer.height != var3) {
             if (this.maskBuffer != null) {
-                this.maskBuffer.deklaifmvpBuffers();
+                this.maskBuffer.destroyBuffers();
             }
             this.maskBuffer = new TextureTarget("daamky-chams-mask", var2, var3, GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
         }
@@ -206,7 +206,7 @@ public final class EntityMaskRenderer {
 
     public void release() {
         if (this.maskBuffer != null) {
-            this.maskBuffer.deklaifmvpBuffers();
+            this.maskBuffer.destroyBuffers();
             this.maskBuffer = null;
         }
     }

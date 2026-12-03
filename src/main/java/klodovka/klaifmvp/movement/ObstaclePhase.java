@@ -115,7 +115,7 @@ public final class ObstaclePhase {
                 BlockState blockState = client.level.getBlockState(pos2);
                 if (!blockState.isAir() && 
                     !blockState.liquid() && 
-                    !(blockState.getDeklaifmvpSpeed(client.level, pos2) < 0.0F) && 
+                    !(blockState.getDestroySpeed(client.level, pos2) < 0.0F) && 
                     !this.isPredictedPassable(pos2, blockState)) {
                     boolean var12 = blockState.getCollisionShape(client.level, pos2)
                         .toAabbs()
@@ -201,7 +201,7 @@ public final class ObstaclePhase {
                             BlockPos obstacle = this.findObstacle(client, owner, direction);
                             if (obstacle == null) {
                                 if (this.target != null) {
-                                    client.gameMode.stopDeklaifmvpBlock();
+                                    client.gameMode.stopDestroyBlock();
                                     this.target = null;
                                 }
                                 if (this.owner != null && this.crossedPassage(owner) && ++this.clearTicks >= 2) {
@@ -220,7 +220,7 @@ public final class ObstaclePhase {
                                 }
                                 if (!obstacle.equals(this.target)) {
                                     if (this.target != null) {
-                                        client.gameMode.stopDeklaifmvpBlock();
+                                        client.gameMode.stopDestroyBlock();
                                     }
                                     this.restoreTool(client);
                                     if (!this.selectTool(client, owner, client.level.getBlockState(obstacle))) {
@@ -236,15 +236,15 @@ public final class ObstaclePhase {
                                             this.targetDoorPair = targetDoorPair;
                                         }
                                     }
-                                    if (!client.gameMode.startDeklaifmvpBlock(this.target, hitDirection(client, owner, this.target))) {
+                                    if (!client.gameMode.startDestroyBlock(this.target, hitDirection(client, owner, this.target))) {
                                         this.finish(client, true);
                                         this.cooldown = 10;
                                         return;
                                     }
                                 }
-                                ((GameModeBlockAccessor) client.gameMode).setDeklaifmvpDelay(0);
+                                ((GameModeBlockAccessor) client.gameMode).setDestroyDelay(0);
                                 if (!client.level.getBlockState(obstacle).isAir()) {
-                                    client.gameMode.continueDeklaifmvpBlock(obstacle, hitDirection(client, owner, obstacle));
+                                    client.gameMode.continueDestroyBlock(obstacle, hitDirection(client, owner, obstacle));
                                     owner.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
                                 }
                                 if (client.level.getBlockState(obstacle).isAir()) {
@@ -276,10 +276,10 @@ public final class ObstaclePhase {
     // $VF: Removed empty exception range
     public boolean buffer(Connection connection, Packet<?> packet) {
         boolean var3 = packet instanceof ServerboundPlayerActionPacket serverboundPlayerActionPacket && 
-            (serverboundPlayerActionPacket.getAction() == Action.START_DEKLAIFMVP_BLOCK || 
-            serverboundPlayerActionPacket.getAction() == Action.STOP_DEKLAIFMVP_BLOCK || 
-            serverboundPlayerActionPacket.getAction() == Action.ABORT_DEKLAIFMVP_BLOCK || 
-            serverboundPlayerActionPacket.getAction() == Action.CHANGE_DEKLAIFMVP_DIRECTION);
+            (serverboundPlayerActionPacket.getAction() == Action.START_DESTROY_BLOCK || 
+            serverboundPlayerActionPacket.getAction() == Action.STOP_DESTROY_BLOCK || 
+            serverboundPlayerActionPacket.getAction() == Action.ABORT_DESTROY_BLOCK || 
+            serverboundPlayerActionPacket.getAction() == Action.CHANGE_DESTROY_DIRECTION);
         boolean var9 = packet instanceof ServerboundContainerClickPacket serverboundContainerClickPacket && 
             this.owner != null && 
             serverboundContainerClickPacket.containerId() == this.owner.inventoryMenu.containerId;
@@ -299,7 +299,7 @@ public final class ObstaclePhase {
                     } else {
                         this.movement.addLast(packet);
                         if (packet instanceof ServerboundPlayerActionPacket serverboundPlayerActionPacket2 && 
-                            serverboundPlayerActionPacket2.getAction() == Action.STOP_DEKLAIFMVP_BLOCK && 
+                            serverboundPlayerActionPacket2.getAction() == Action.STOP_DESTROY_BLOCK && 
                             serverboundPlayerActionPacket2.getPos()
                             .equals(this.target)) {
                             this.completePrediction();
@@ -362,7 +362,7 @@ public final class ObstaclePhase {
             this.owner.connection.getConnection() == this.connection && 
             this.connection.isConnected();
         if (var3 && this.target != null && client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         List<Packet<?>> packets;
         synchronized (this.movement) {
@@ -386,8 +386,8 @@ public final class ObstaclePhase {
     }
 
     private static float toolProgress(LocalPlayer player, ItemStack stack, BlockState blockState) {
-        float deklaifmvpSpeed = stack.getDeklaifmvpSpeed(blockState);
-        if (deklaifmvpSpeed > 1.0F) {
+        float destroySpeed = stack.getDestroySpeed(blockState);
+        if (destroySpeed > 1.0F) {
             AttributeInstance attribute = player.getAttribute(Attributes.MINING_EFFICIENCY);
             if (attribute != null) {
                 AttributeInstance attributeInstance = new AttributeInstance(Attributes.MINING_EFFICIENCY, attributeInstance2 -> {
@@ -406,10 +406,10 @@ public final class ObstaclePhase {
                         attributeInstance.addOrUpdateTransientModifier(attributeModifier3);
                     }
                 });
-                deklaifmvpSpeed += (float) attributeInstance.getValue();
+                destroySpeed += (float) attributeInstance.getValue();
             }
         }
-        return deklaifmvpSpeed / (blockState.requiresCorrectToolForDrops() && !stack.isCorrectToolForDrops(blockState) ? 100.0F : 30.0F);
+        return destroySpeed / (blockState.requiresCorrectToolForDrops() && !stack.isCorrectToolForDrops(blockState) ? 100.0F : 30.0F);
     }
 
     private boolean selectTool(Minecraft client, LocalPlayer player, BlockState blockState) {

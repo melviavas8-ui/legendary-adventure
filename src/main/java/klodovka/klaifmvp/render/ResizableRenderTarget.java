@@ -25,7 +25,7 @@ public final class ResizableRenderTarget {
 
     public void release() {
         if (this.target != null) {
-            this.target.deklaifmvpBuffers();
+            this.target.destroyBuffers();
             this.target = null;
         }
     }
@@ -33,7 +33,7 @@ public final class ResizableRenderTarget {
     public TextureTarget ensure(int var1, int var2) {
         if (this.target == null || this.target.width != var1 || this.target.height != var2) {
             if (this.target != null) {
-                this.target.deklaifmvpBuffers();
+                this.target.destroyBuffers();
             }
             this.target = new TextureTarget(
                 this.label, 

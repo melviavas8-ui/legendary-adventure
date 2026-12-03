@@ -69,7 +69,7 @@ public final class ExplosionDamage implements MinecraftAccess {
         if (blockState.isAir()) {
             return false;
         } else {
-            return blockState.getBlock() instanceof LiquidBlock ? false : blockState.getBlock().defaultDeklaifmvpTime() >= 0.0F;
+            return blockState.getBlock() instanceof LiquidBlock ? false : blockState.getBlock().defaultDestroyTime() >= 0.0F;
         }
     }
 

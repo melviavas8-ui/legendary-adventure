@@ -77,7 +77,7 @@ public final class NukerModule extends AutomationModule {
 
     private void cancelBreaking(Minecraft client) {
         if (client != null && client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         this.currentTarget = null;
     }
@@ -117,7 +117,7 @@ public final class NukerModule extends AutomationModule {
             .isEmpty() && 
             !blockState.hasBlockEntity() && 
             MiningInventory.isSafeBreakTarget(blockState.getBlock()) && 
-            blockState.getDeklaifmvpSpeed(level, pos) >= 0.0F && 
+            blockState.getDestroySpeed(level, pos) >= 0.0F && 
             !blockState.getCollisionShape(level, pos)
             .isEmpty();
     }
@@ -219,9 +219,9 @@ public final class NukerModule extends AutomationModule {
         if (!pos.equals(this.currentTarget)) {
             this.cancelBreaking(client);
             this.currentTarget = pos.immutable();
-            client.gameMode.startDeklaifmvpBlock(pos, this.hitDirection(level, player, pos));
+            client.gameMode.startDestroyBlock(pos, this.hitDirection(level, player, pos));
         }
-        client.gameMode.continueDeklaifmvpBlock(pos, this.hitDirection(level, player, pos));
+        client.gameMode.continueDestroyBlock(pos, this.hitDirection(level, player, pos));
         player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
     }
 
@@ -269,7 +269,7 @@ public final class NukerModule extends AutomationModule {
                     inWorkArea, 
                     pos2.getY() - pos.getY(), 
                     player.distanceToSqr(Vec3.atCenterOf(pos2)), 
-                    blockState.getDeklaifmvpSpeed(level, pos2)));
+                    blockState.getDestroySpeed(level, pos2)));
             }
         }
     }
@@ -301,14 +301,14 @@ public final class NukerModule extends AutomationModule {
             candidate2.ore())
             .filter(candidate3 -> player.isCreative() || 
             level.getBlockState((BlockPos) candidate3.value())
-            .getDeklaifmvpProgress(player, level, (BlockPos) candidate3.value()) >= 1.0F)
+            .getDestroyProgress(player, level, (BlockPos) candidate3.value()) >= 1.0F)
             .sorted(Comparator.<Candidate<BlockPos>>comparingInt(candidate4 -> this.diggingMode.is("Ore Priority") && 
             candidate4.ore() ? 0 : 1)
             .thenComparingDouble(Candidate::distanceSquared))
             .limit(8L)
             .toList();
         for (Candidate candidate5 : candidates2) {
-            client.gameMode.startDeklaifmvpBlock((BlockPos) candidate5.value(), Direction.UP);
+            client.gameMode.startDestroyBlock((BlockPos) candidate5.value(), Direction.UP);
             player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
         }
         return !candidates2.isEmpty();

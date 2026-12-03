@@ -42,7 +42,7 @@ public final class ImportedSkyRenderer {
         int var19 = Math.max(2, var4 / 2);
         if (this.target == null || this.target.width != var18 || this.target.height != var19) {
             if (this.target != null) {
-                this.target.deklaifmvpBuffers();
+                this.target.destroyBuffers();
             }
             this.target = new TextureTarget("Imported ShaderSky", var18, var19, WorldPipelines.EFFECT_FORMAT, null);
         }
@@ -90,7 +90,7 @@ public final class ImportedSkyRenderer {
 
     public void release() {
         if (this.target != null) {
-            this.target.deklaifmvpBuffers();
+            this.target.destroyBuffers();
             this.target = null;
         }
         if (this.uniforms != null) {

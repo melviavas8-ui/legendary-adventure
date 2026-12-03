@@ -29,7 +29,7 @@ public class FrameBufferCacheMixin {
         }
     }
 
-    @Inject(method = "deklaifmvpFbo", at = @At("HEAD"))
+    @Inject(method = "destroyFbo", at = @At("HEAD"))
     private void daamky$optimization$forget(CacheKey cacheKey, CallbackInfo callback) {
         if (this.cache.containsKey(cacheKey)) {
             FastDepthClear.forget(this.cache.getInt(cacheKey));

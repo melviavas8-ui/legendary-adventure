@@ -42,9 +42,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MultiPlayerGameMode.class)
 public abstract class GameModeInteractionsMixin {
 
-    @Inject(method = { "startDeklaifmvpBlock", "continueDeklaifmvpBlock" }, at = @At("HEAD"))
+    @Inject(method = { "startDestroyBlock", "continueDestroyBlock" }, at = @At("HEAD"))
     private void daamky$fastBreak(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> callback) {
-        FastBreakModule.beforeDeklaifmvpBlock((MultiPlayerGameMode) (Object) (Object) (Object) this);
+        FastBreakModule.beforeDestroyBlock((MultiPlayerGameMode) (Object) (Object) (Object) this);
     }
 
     @Inject(method = "handlePlaceRecipe", at = @At("HEAD"), cancellable = true)

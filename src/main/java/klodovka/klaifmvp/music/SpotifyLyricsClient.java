@@ -189,7 +189,7 @@ public final class SpotifyLyricsClient implements AutoCloseable {
                             .redirectOutput(Redirect.DISCARD)
                             .start();
                         if (!process.waitFor(5L, TimeUnit.SECONDS)) {
-                            process.deklaifmvpForcibly();
+                            process.destroyForcibly();
                         }
                     } catch (Exception failure) {
                     }
@@ -435,7 +435,7 @@ public final class SpotifyLyricsClient implements AutoCloseable {
         this.closed = true;
         this.playback = null;
         if (this.process != null) {
-            this.process.deklaifmvp();
+            this.process.destroy();
         }
         this.reader.shutdownNow();
         this.fetcher.shutdownNow();
@@ -599,7 +599,7 @@ public final class SpotifyLyricsClient implements AutoCloseable {
                 } finally {
                     synchronized (this) {
                         if (this.process != null) {
-                            this.process.deklaifmvpForcibly();
+                            this.process.destroyForcibly();
                             this.process = null;
                         }
                     }
@@ -649,7 +649,7 @@ public final class SpotifyLyricsClient implements AutoCloseable {
             if (!this.closed && System.nanoTime() - this.lastMessage > 8000000000L) {
                 synchronized (this) {
                     if (this.process != null) {
-                        this.process.deklaifmvpForcibly();
+                        this.process.destroyForcibly();
                     }
                 }
             }
@@ -662,7 +662,7 @@ public final class SpotifyLyricsClient implements AutoCloseable {
         this.playback = null;
         this.status = "Reconnecting to media player";
         if (this.process != null) {
-            this.process.deklaifmvpForcibly();
+            this.process.destroyForcibly();
         }
     }
 

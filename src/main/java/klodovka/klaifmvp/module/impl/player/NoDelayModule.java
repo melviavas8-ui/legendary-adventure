@@ -46,7 +46,7 @@ public final class NoDelayModule extends Module {
         }
         ((MinecraftAccountAccessor) client).setRightClickDelay(4);
         if (client.gameMode != null) {
-            ((GameModeBlockAccessor) client.gameMode).setDeklaifmvpDelay(5);
+            ((GameModeBlockAccessor) client.gameMode).setDestroyDelay(5);
         }
     }
 
@@ -89,7 +89,7 @@ public final class NoDelayModule extends Module {
                 ((MinecraftAccountAccessor) client).setRightClickDelay(0);
             }
             if (this.blockBreak.getValue() && client.gameMode != null) {
-                ((GameModeBlockAccessor) client.gameMode).setDeklaifmvpDelay(0);
+                ((GameModeBlockAccessor) client.gameMode).setDestroyDelay(0);
             }
         }
     }

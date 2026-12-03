@@ -390,7 +390,7 @@ public final class HalloweenAutomation implements AutomationOwner {
                 if (blockState.is(Blocks.BARRIER) || 
                     blockState.is(Blocks.BEDROCK) || 
                     blockState.liquid() || 
-                    blockState.getDeklaifmvpSpeed(client.level, pos.above(index)) < 0.0F) {
+                    blockState.getDestroySpeed(client.level, pos.above(index)) < 0.0F) {
                     return false;
                 }
             }
@@ -435,8 +435,8 @@ public final class HalloweenAutomation implements AutomationOwner {
     }
 
     public void onBlockAction(ServerboundPlayerActionPacket serverboundPlayerActionPacket) {
-        if (serverboundPlayerActionPacket.getAction() == Action.START_DEKLAIFMVP_BLOCK || 
-            serverboundPlayerActionPacket.getAction() == Action.STOP_DEKLAIFMVP_BLOCK) {
+        if (serverboundPlayerActionPacket.getAction() == Action.START_DESTROY_BLOCK || 
+            serverboundPlayerActionPacket.getAction() == Action.STOP_DESTROY_BLOCK) {
             this.lastBreak = serverboundPlayerActionPacket.getPos().immutable();
             this.lastBreakNanos = System.nanoTime();
         }

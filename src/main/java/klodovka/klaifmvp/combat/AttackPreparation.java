@@ -77,8 +77,8 @@ public final class AttackPreparation {
                                 ((GameModeBlockAccessor) client.gameMode).daamky$syncCarriedItem();
                                 var8 = true;
                             }
-                            sendAction(client, player, pos, Action.START_DEKLAIFMVP_BLOCK);
-                            sendAction(client, player, pos, Action.STOP_DEKLAIFMVP_BLOCK);
+                            sendAction(client, player, pos, Action.START_DESTROY_BLOCK);
+                            sendAction(client, player, pos, Action.STOP_DESTROY_BLOCK);
                         }
                     }
                 } finally {

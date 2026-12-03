@@ -136,12 +136,12 @@ public final class TeleportAncientDebrisModule extends Module {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
             int selectedSlot = player.getInventory().getSelectedSlot();
-            float deklaifmvpSpeed = player.getInventory().getItem(selectedSlot).getDeklaifmvpSpeed(blockState);
+            float destroySpeed = player.getInventory().getItem(selectedSlot).getDestroySpeed(blockState);
             for (int index = 0; index < 9; index++) {
                 ItemStack item = player.getInventory().getItem(index);
-                float deklaifmvpSpeed2 = item.getDeklaifmvpSpeed(blockState);
-                if (deklaifmvpSpeed2 > deklaifmvpSpeed) {
-                    deklaifmvpSpeed = deklaifmvpSpeed2;
+                float destroySpeed2 = item.getDestroySpeed(blockState);
+                if (destroySpeed2 > destroySpeed) {
+                    destroySpeed = destroySpeed2;
                     selectedSlot = index;
                 }
             }
@@ -208,7 +208,7 @@ public final class TeleportAncientDebrisModule extends Module {
                 boolean var4 = this.breakBlock(this.headroomBlock, false);
                 this.miningTicks++;
                 if (var4 || level.getBlockState(this.headroomBlock).isAir() || this.miningTicks > 60) {
-                    this.stopDeklaifmvping();
+                    this.stopDestroying();
                     this.state = State.DISABLING_FLIGHT;
                 }
             } else {
@@ -241,9 +241,9 @@ public final class TeleportAncientDebrisModule extends Module {
             for (int index = 0; index < 9; index++) {
                 ItemStack item = player.getInventory().getItem(index);
                 if (item.is(Items.DIAMOND_PICKAXE) || item.is(Items.NETHERITE_PICKAXE)) {
-                    float deklaifmvpSpeed = item.getDeklaifmvpSpeed(blockState);
-                    if (deklaifmvpSpeed > var4) {
-                        var4 = deklaifmvpSpeed;
+                    float destroySpeed = item.getDestroySpeed(blockState);
+                    if (destroySpeed > var4) {
+                        var4 = destroySpeed;
                         var3 = index;
                     }
                 }
@@ -255,9 +255,9 @@ public final class TeleportAncientDebrisModule extends Module {
                 for (int index2 = 0; index2 < 9; index2++) {
                     ItemStack item2 = player.getInventory().getItem(index2);
                     if (isPickaxe(item2)) {
-                        float deklaifmvpSpeed2 = item2.getDeklaifmvpSpeed(blockState);
-                        if (deklaifmvpSpeed2 > var4) {
-                            var4 = deklaifmvpSpeed2;
+                        float destroySpeed2 = item2.getDestroySpeed(blockState);
+                        if (destroySpeed2 > var4) {
+                            var4 = destroySpeed2;
                             var3 = index2;
                         }
                     }
@@ -290,8 +290,8 @@ public final class TeleportAncientDebrisModule extends Module {
                 }
                 Direction direction = Direction.UP;
                 if (client.gameMode != null) {
-                    client.gameMode.startDeklaifmvpBlock(pos, direction);
-                    client.gameMode.continueDeklaifmvpBlock(pos, direction);
+                    client.gameMode.startDestroyBlock(pos, direction);
+                    client.gameMode.continueDestroyBlock(pos, direction);
                     player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
                 }
                 return level.getBlockState(pos).isAir();
@@ -328,10 +328,10 @@ public final class TeleportAncientDebrisModule extends Module {
         }
     }
 
-    private void stopDeklaifmvping() {
+    private void stopDestroying() {
         Minecraft client = Minecraft.getInstance();
         if (client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
     }
 
@@ -421,7 +421,7 @@ public final class TeleportAncientDebrisModule extends Module {
                 player.closeContainer();
             }
             if (client.gameMode != null) {
-                client.gameMode.stopDeklaifmvpBlock();
+                client.gameMode.stopDestroyBlock();
             }
             if (!player.getAbilities().flying && player.getAbilities().mayfly) {
                 player.getAbilities().flying = true;
@@ -825,7 +825,7 @@ public final class TeleportAncientDebrisModule extends Module {
         }
         BlockState blockState = level.getBlockState(this.currentMiningBlock);
         if (!blockState.is(Blocks.ANCIENT_DEBRIS)) {
-            this.stopDeklaifmvping();
+            this.stopDestroying();
             this.markTargetHandled(this.currentMiningBlock);
             this.debrisMinedCount++;
             this.enqueueNearbyClusterDebris(level, this.currentMiningBlock);
@@ -841,7 +841,7 @@ public final class TeleportAncientDebrisModule extends Module {
             this.breakBlock(this.currentMiningBlock, true);
             this.miningTicks++;
             if (this.miningTicks > 120) {
-                this.stopDeklaifmvping();
+                this.stopDestroying();
                 this.markTargetHandled(this.currentMiningBlock);
                 this.currentMiningBlock = null;
                 this.state = State.COLLECTING_DROPS;

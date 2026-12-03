@@ -143,7 +143,7 @@ public final class NoWebModule extends Module {
 
     private void stopTestMining(Minecraft client) {
         if (this.testMining && this.testMiningPos != null && client.gameMode != null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
         }
         this.testMining = false;
         this.testMiningPos = null;
@@ -324,7 +324,7 @@ public final class NoWebModule extends Module {
                     this.testMiningTicks++;
                     if (this.testMiningTicks >= 3) {
                         FastBreakModule.applyTestProgress(client.gameMode, this.testMiningPos, true);
-                        client.gameMode.continueDeklaifmvpBlock(this.testMiningPos, this.testMiningFace);
+                        client.gameMode.continueDestroyBlock(this.testMiningPos, this.testMiningFace);
                         this.restoreTestWeb(client);
                         this.testMining = false;
                         this.testMiningPos = null;
@@ -334,12 +334,12 @@ public final class NoWebModule extends Module {
                         this.nextTestBreakNanos = System.nanoTime() + 2000000000L;
                     } else {
                         FastBreakModule.applyTestProgress(client.gameMode, this.testMiningPos, false);
-                        client.gameMode.continueDeklaifmvpBlock(this.testMiningPos, this.testMiningFace);
+                        client.gameMode.continueDestroyBlock(this.testMiningPos, this.testMiningFace);
                     }
                 }
             } else {
                 if (this.testMiningPos != null && client.gameMode != null) {
-                    client.gameMode.stopDeklaifmvpBlock();
+                    client.gameMode.stopDestroyBlock();
                 }
                 this.testMining = false;
                 this.testMiningPos = null;
@@ -351,7 +351,7 @@ public final class NoWebModule extends Module {
                 BlockPos pos = this.nearestWeb(client, posList);
                 if (pos != null) {
                     Direction testMiningFace = this.hitDirection(client, client.player, pos);
-                    if (!client.gameMode.startDeklaifmvpBlock(pos, testMiningFace)) {
+                    if (!client.gameMode.startDestroyBlock(pos, testMiningFace)) {
                         this.nextTestBreakNanos = var3 + 2000000000L;
                     } else {
                         this.testMining = true;
@@ -472,7 +472,7 @@ public final class NoWebModule extends Module {
                     this.webBypassAttempted = true;
                     BlockStatePredictionHandler blockStatePredictionHandler = ((ClientPredictionAccessor) client.level).daamky$getBlockStatePredictionHandler();
                     try (BlockStatePredictionHandler blockStatePredictionHandler2 = blockStatePredictionHandler.startPredicting()) {
-                        client.player.connection.send(new ServerboundPlayerActionPacket(Action.STOP_DEKLAIFMVP_BLOCK, pos, Direction.UP, blockStatePredictionHandler2.currentSequence()));
+                        client.player.connection.send(new ServerboundPlayerActionPacket(Action.STOP_DESTROY_BLOCK, pos, Direction.UP, blockStatePredictionHandler2.currentSequence()));
                     }
                 }
             }

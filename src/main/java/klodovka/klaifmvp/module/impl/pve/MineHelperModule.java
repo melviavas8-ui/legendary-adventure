@@ -109,7 +109,7 @@ public final class MineHelperModule extends AutomationModule {
             this.pickaxeProtected = true;
             event.cancel();
             if (event.getClient().gameMode != null) {
-                event.getClient().gameMode.stopDeklaifmvpBlock();
+                event.getClient().gameMode.stopDestroyBlock();
             }
         }
     }
@@ -135,7 +135,7 @@ public final class MineHelperModule extends AutomationModule {
             }
             this.pickaxeProtected = this.helpers.isSelected("Save Pickaxe") && this.shouldProtect(player.getMainHandItem());
             if (this.pickaxeProtected) {
-                client.gameMode.stopDeklaifmvpBlock();
+                client.gameMode.stopDestroyBlock();
             }
             if (this.trashDropState == TrashDropState.IDLE && 
                 this.helpers.isSelected("Clean Inventory") && 
@@ -159,7 +159,7 @@ public final class MineHelperModule extends AutomationModule {
 
     private void tickTrashDrop(Minecraft client, LocalPlayer player) {
         if (player.containerMenu == player.inventoryMenu && player.inventoryMenu.getCarried().isEmpty() && client.gui.screen() == null) {
-            client.gameMode.stopDeklaifmvpBlock();
+            client.gameMode.stopDestroyBlock();
             switch(this.trashDropState) {
                 case DROPPING:
                     this.trashDropState = TrashDropState.DROPPING;
@@ -229,7 +229,7 @@ public final class MineHelperModule extends AutomationModule {
                 return false;
             } else {
                 NavigationService.INSTANCE.cancel();
-                client.gameMode.stopDeklaifmvpBlock();
+                client.gameMode.stopDestroyBlock();
                 this.trashDropState = TrashDropState.PREPARING;
                 return true;
             }
@@ -255,7 +255,7 @@ public final class MineHelperModule extends AutomationModule {
             LocalPlayer player = Minecraft.getInstance().player;
             if (player != null && this.shouldProtect(player.getMainHandItem())) {
                 Action action = serverboundPlayerActionPacket.getAction();
-                if (action == Action.START_DEKLAIFMVP_BLOCK || action == Action.STOP_DEKLAIFMVP_BLOCK) {
+                if (action == Action.START_DESTROY_BLOCK || action == Action.STOP_DESTROY_BLOCK) {
                     this.pickaxeProtected = true;
                     event.cancel();
                 }

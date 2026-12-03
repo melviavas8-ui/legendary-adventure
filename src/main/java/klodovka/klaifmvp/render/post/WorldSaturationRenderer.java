@@ -38,7 +38,7 @@ public final class WorldSaturationRenderer {
 
     public void release() {
         if (this.sceneCopy != null) {
-            this.sceneCopy.deklaifmvpBuffers();
+            this.sceneCopy.destroyBuffers();
             this.sceneCopy = null;
         }
         this.linearSampler = null;
@@ -64,7 +64,7 @@ public final class WorldSaturationRenderer {
     private void ensureSceneCopy(int var1, int var2) {
         if (this.sceneCopy == null || this.sceneCopy.width != var1 || this.sceneCopy.height != var2) {
             if (this.sceneCopy != null) {
-                this.sceneCopy.deklaifmvpBuffers();
+                this.sceneCopy.destroyBuffers();
             }
             this.sceneCopy = new TextureTarget("blade-ambience-saturation", var1, var2, WorldPipelines.EFFECT_FORMAT, null);
         }

@@ -64,7 +64,7 @@ public abstract class ChannelMixin {
         this.daamky$refreshSound();
     }
 
-    @Inject(method = "deklaifmvp", at = @At("HEAD"))
+    @Inject(method = "destroy", at = @At("HEAD"))
     private void daamky$releaseBass(CallbackInfo callback) {
         VoiceAudioEffects.release(this.source);
     }

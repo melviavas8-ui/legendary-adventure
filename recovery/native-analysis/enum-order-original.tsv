@@ -428,7 +428,7 @@ klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	DRILL_ENCHANT	24
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	RICH_ENCHANT	25
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	AUTO_SMELT_ENCHANT	26
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	LAVA_WALKER_ENCHANT	27
-klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	DEKLAIFMVPER_ENCHANT	28
+klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	DESTROYER_ENCHANT	28
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	FARMER_ENCHANT	29
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	MAGNETISM_ENCHANT	30
 klodovka/klaifmvp/server/item/DonorItemCatalog$HolyWorld	LUMBERJACK_ENCHANT	31

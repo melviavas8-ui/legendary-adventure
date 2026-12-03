@@ -850,7 +850,7 @@ public final class DonorItemCatalog {
         RICH_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Богач", "minecraft:enchanted_book", DonorItemCatalog.prefix("Богач")),
         AUTO_SMELT_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Автоплавка", "minecraft:enchanted_book", DonorItemCatalog.prefix("Автоплавка")),
         LAVA_WALKER_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Лаваход", "minecraft:enchanted_book", DonorItemCatalog.prefix("Лаваход")),
-        DEKLAIFMVPER_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Разрушитель", "minecraft:enchanted_book", DonorItemCatalog.prefix("Разрушитель")),
+        DESTROYER_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Разрушитель", "minecraft:enchanted_book", DonorItemCatalog.prefix("Разрушитель")),
         FARMER_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Фермер", "minecraft:enchanted_book", DonorItemCatalog.prefix("Фермер")),
         MAGNETISM_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Магнетизм", "minecraft:enchanted_book", DonorItemCatalog.named()),
         LUMBERJACK_ENCHANT(Category.CUSTOM_ENCHANTMENT, "Дровосек", "minecraft:enchanted_book", DonorItemCatalog.prefix("Дровосек")),

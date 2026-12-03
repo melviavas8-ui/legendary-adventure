@@ -21,7 +21,7 @@ public final class WorldDepthSnapshot implements AutoCloseable {
         if (this.snapshot != null) {
             TextureTarget textureTarget = this.snapshot;
             this.snapshot = null;
-            textureTarget.deklaifmvpBuffers();
+            textureTarget.destroyBuffers();
         }
     }
 

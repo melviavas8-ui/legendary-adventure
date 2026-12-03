@@ -17,16 +17,16 @@ public final class FastBreakModule extends Module {
         Minecraft client = Minecraft.getInstance();
         if (multiPlayerGameMode != null && client.player != null && !client.player.isCreative() && client.level != null && pos != null) {
             GameModeBlockAccessor gameModeBlockAccessor = (GameModeBlockAccessor) multiPlayerGameMode;
-            if (pos.equals(gameModeBlockAccessor.getDeklaifmvpBlockPos())) {
-                float deklaifmvpProgress = client.level.getBlockState(pos).getDeklaifmvpProgress(client.player, client.level, pos);
-                if (!(deklaifmvpProgress <= 0.0F)) {
-                    gameModeBlockAccessor.setDeklaifmvpDelay(0);
-                    float var6 = var2 ? 1.0F : Math.max(0.0F, Math.min(0.95F, 0.999F - deklaifmvpProgress));
-                    float var7 = gameModeBlockAccessor.daamky$getDeklaifmvpProgress();
+            if (pos.equals(gameModeBlockAccessor.getDestroyBlockPos())) {
+                float destroyProgress = client.level.getBlockState(pos).getDestroyProgress(client.player, client.level, pos);
+                if (!(destroyProgress <= 0.0F)) {
+                    gameModeBlockAccessor.setDestroyDelay(0);
+                    float var6 = var2 ? 1.0F : Math.max(0.0F, Math.min(0.95F, 0.999F - destroyProgress));
+                    float var7 = gameModeBlockAccessor.daamky$getDestroyProgress();
                     if (var2) {
-                        gameModeBlockAccessor.setDeklaifmvpProgress(1.0F);
+                        gameModeBlockAccessor.setDestroyProgress(1.0F);
                     } else if (var7 < var6) {
-                        gameModeBlockAccessor.setDeklaifmvpProgress(var6);
+                        gameModeBlockAccessor.setDestroyProgress(var6);
                     }
                 }
             }
@@ -41,26 +41,26 @@ public final class FastBreakModule extends Module {
         applyTestProgress(multiPlayerGameMode, pos, true);
     }
 
-    public static void beforeDeklaifmvpBlock(MultiPlayerGameMode multiPlayerGameMode) {
+    public static void beforeDestroyBlock(MultiPlayerGameMode multiPlayerGameMode) {
         Minecraft client = Minecraft.getInstance();
         FastBreakModule enabled = ModuleManager.INSTANCE.getEnabled(FastBreakModule.class);
         if (enabled != null && client.player != null && !client.player.isCreative() && client.level != null) {
             GameModeBlockAccessor gameModeBlockAccessor = (GameModeBlockAccessor) multiPlayerGameMode;
-            gameModeBlockAccessor.setDeklaifmvpDelay(0);
+            gameModeBlockAccessor.setDestroyDelay(0);
             float var4 = enabled.breakSpeed.getValue().floatValue();
-            float var5 = gameModeBlockAccessor.daamky$getDeklaifmvpProgress();
+            float var5 = gameModeBlockAccessor.daamky$getDestroyProgress();
             if (var4 <= 1.0F) {
                 if (var5 > var4) {
-                    gameModeBlockAccessor.setDeklaifmvpProgress(1.0F);
+                    gameModeBlockAccessor.setDestroyProgress(1.0F);
                 }
             } else {
-                BlockPos deklaifmvpBlockPos = gameModeBlockAccessor.getDeklaifmvpBlockPos();
-                if (deklaifmvpBlockPos != null) {
-                    float deklaifmvpProgress = client.level.getBlockState(deklaifmvpBlockPos)
-                        .getDeklaifmvpProgress(client.player, client.level, deklaifmvpBlockPos);
-                    if (deklaifmvpProgress > 0.0F) {
+                BlockPos destroyBlockPos = gameModeBlockAccessor.getDestroyBlockPos();
+                if (destroyBlockPos != null) {
+                    float destroyProgress = client.level.getBlockState(destroyBlockPos)
+                        .getDestroyProgress(client.player, client.level, destroyBlockPos);
+                    if (destroyProgress > 0.0F) {
                         float var8 = var4 * 10.0F;
-                        gameModeBlockAccessor.setDeklaifmvpProgress(Math.min(1.0F, var5 + deklaifmvpProgress * (var8 - 1.0F)));
+                        gameModeBlockAccessor.setDestroyProgress(Math.min(1.0F, var5 + destroyProgress * (var8 - 1.0F)));
                     }
                 }
             }

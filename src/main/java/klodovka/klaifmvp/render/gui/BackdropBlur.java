@@ -53,10 +53,10 @@ public final class BackdropBlur {
                 int var3 = Math.max(1, renderTarget.height / 2);
                 if (halfTarget == null || halfTarget.width != var2 || halfTarget.height != var3) {
                     if (halfTarget != null) {
-                        halfTarget.deklaifmvpBuffers();
+                        halfTarget.destroyBuffers();
                     }
                     if (quarterTarget != null) {
-                        quarterTarget.deklaifmvpBuffers();
+                        quarterTarget.destroyBuffers();
                         quarterTarget = null;
                     }
                     halfTarget = new TextureTarget("daamky-gui-backdrop-half", var2, var3, GpuFormat.RGBA8_UNORM, null);
@@ -156,14 +156,14 @@ public final class BackdropBlur {
         }
         if (halfTarget != null) {
             try {
-                halfTarget.deklaifmvpBuffers();
+                halfTarget.destroyBuffers();
             } catch (LinkageError | RuntimeException failure2) {
             }
             halfTarget = null;
         }
         if (quarterTarget != null) {
             try {
-                quarterTarget.deklaifmvpBuffers();
+                quarterTarget.destroyBuffers();
             } catch (LinkageError | RuntimeException failure3) {
             }
             quarterTarget = null;
