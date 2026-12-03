@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mogu",
+    "source": "https://rutube.ru/video/d19d3643e193137b1a45ce5f51b14298/",
+    "source_range_seconds": [
+      0,
+      14.1
+    ],
+    "duration_seconds": 14.1,
+    "sha256": "2bc79d3a69385ce1c586a6550d24cf71984923c6b3cf6158f6eb52d2922ee7cf"
+  },
+  {
+    "id": "six_seven",
+    "source": "https://www.myinstants.com/en/instant/doot-doot-6-7-62747/",
+    "source_range_seconds": [
+      0,
+      1.21
+    ],
+    "duration_seconds": 1.21,
+    "sha256": "a91f04ea5fbd7dbcdaa7bbb4bc56fd6de716b50deb97db3435b9d57cbf004c8c"
+  },
+  {
+    "id": "floss",
+    "source": "https://www.youtube.com/watch?v=6nFFjnMb4oY",
+    "source_range_seconds": [
+      10,
+      16.4
+    ],
+    "duration_seconds": 6.401,
+    "sha256": "7726d9e8622e3b82cd581cd89785b1f11b7a8199c746e29126d6d4dda0524981"
+  },
+  {
+    "id": "chekuntsov",
+    "source": "https://www.youtube.com/watch?v=9uYDufSXmkI",
+    "source_range_seconds": [
+      3.9,
+      15.6
+    ],
+    "duration_seconds": 11.7,
+    "sha256": "82b94148fdd24171bc9d94d48dc5ea67320a11d6e4437b3c8144b9451b9dc9a0"
+  },
+  {
+    "id": "backflip",
+    "source": "synthesized with ffmpeg: six band-passed white-noise layers swept 260 Hz -> 2.9 kHz -> 260 Hz between take-off (0.33 s) and landing (1.11 s) with a short echo; landing is a 180 -> 52 Hz pitch-dropping thump, a low click and faint dust",
+    "source_range_seconds": [
+      0,
+      1.5
+    ],
+    "duration_seconds": 1.5,
+    "sha256": "933dc3e98d32c0fc42062d45828d08f0b264532bf567df6c5be89eaa36039046"
+  }
+]

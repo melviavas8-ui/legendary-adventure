@@ -1,0 +1,19 @@
+{
+  "description": "Planted feet, opposing hip sway, broad straight-arm V, behind-hip pass, out and switch. Reference: https://www.steezy.co/posts/how-to-do-the-floss-dance-move",
+  "units": "angles: degrees; foot: lateral offset, lift, forward/back (pixels); root[3]: hip drop; time and lag: loop fraction",
+  "lag": {"leftArm": [0.008, 0.008, 0.008, 0.008], "rightArm": [0.008, 0.008, 0.008, 0.008], "body": [-0.008, -0.008, -0.008], "head": [0.014, 0.014, 0.014]},
+  "frames": [
+    {"time": 0, "leftArm": [-12, 0, 55, -3], "rightArm": [-10, 0, 62, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, -24, -3.0], "head": [-0.6, 15.6, 2.1], "root": [1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.08, "leftArm": [-20, 0, 18, -3], "rightArm": [22, 0, 20, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, -4, -0.8], "head": [-0.6, 2.6, 0.56], "root": [0.4, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.2, "leftArm": [-26, 0, -45, -3], "rightArm": [38, 0, -50, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 24, 3.0], "head": [-0.6, -15.6, -2.1], "root": [-1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.27, "leftArm": [-20, 0, 2, -3], "rightArm": [28, 0, 2, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 5, 0.4], "head": [-0.6, -3.25, -0.28], "root": [-0.2, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.34, "leftArm": [-12, 0, 55, -3], "rightArm": [-10, 0, 62, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, -24, -3.0], "head": [-0.6, 15.6, 2.1], "root": [1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.42, "leftArm": [-25, 0, 8, -3], "rightArm": [-25, 0, 10, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 0, 0], "head": [-0.6, 0.0, 0.0], "root": [0, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.5, "leftArm": [-10, 0, -62, -3], "rightArm": [-12, 0, -55, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 24, 3.0], "head": [-0.6, -15.6, -2.1], "root": [-1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.58, "leftArm": [22, 0, -20, -3], "rightArm": [-20, 0, -18, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 4, 0.8], "head": [-0.6, -2.6, -0.56], "root": [-0.4, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.7, "leftArm": [38, 0, 50, -3], "rightArm": [-26, 0, 45, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, -24, -3.0], "head": [-0.6, 15.6, 2.1], "root": [1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.77, "leftArm": [28, 0, -2, -3], "rightArm": [-20, 0, -2, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, -5, -0.4], "head": [-0.6, 3.25, 0.28], "root": [0.2, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.84, "leftArm": [-10, 0, -62, -3], "rightArm": [-12, 0, -55, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 24, 3.0], "head": [-0.6, -15.6, -2.1], "root": [-1.5, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]},
+    {"time": 0.92, "leftArm": [-25, 0, -10, -3], "rightArm": [-25, 0, -8, -3], "leftLeg": [0, 0, 0, 0], "rightLeg": [0, 0, 0, 0], "body": [1, 0, 0], "head": [-0.6, -0.0, -0.0], "root": [0, 0, 0, 1.1], "leftFoot": [1.5, 0, 0], "rightFoot": [-1.5, 0, 0]}
+  ]
+}

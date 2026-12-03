@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 81200,
+  "differences": [],
+  "scope": "Native/Java AirStuck.onPlayerTick; substituted constructor/session/surfaceGap and module enable callback; actual freeze helper and movement writes retained. All four modes plus unknown, finite/NaN/infinite peak, exact adjacent ground-gap/height boundaries, finite/NaN fall distance, release countdown, infinite/timed release modes, early guards and recovery flags. Clock cases safely far from 4.1s threshold; timestamps compared by changed/unchanged. No game runtime claim."
+}

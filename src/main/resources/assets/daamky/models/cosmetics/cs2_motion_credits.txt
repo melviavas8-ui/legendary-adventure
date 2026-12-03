@@ -1,0 +1,18 @@
+CS2 M9 viewmodel motion
+
+Source: user's installed Counter-Strike 2, Steam app 730, build 25687242.
+Original motion: copyright Valve Corporation. These tracks are not covered by
+Michael Karel's CC BY model license. No Valve meshes, textures or audio included.
+
+Read-only export of animation/anims/viewmodel/knife/knife_m9/*.vnmclip_c using
+Source 2 Viewer 20.0 (ValveResourceFormat):
+https://github.com/ValveResourceFormat/ValveResourceFormat
+https://s2v.app
+
+Reproduction: tools/import-cs2-m9-motion.ps1 and tools/ImportCs2M9Motion.java.
+Stores authored timestamps and quaternions for weapon, hand_R, hand_L and
+both forearms. The free arm follows its own forearm pose and palm centre.
+Includes the secondary weapon_offset track used for the draw flip.
+CS2 coordinate basis is converted to Minecraft. The CC BY M9 mesh and native
+Minecraft skin arms are retargeted to these tracks; articulated CS2 finger
+geometry is not imported. Playback retains source durations and hit/miss clips.

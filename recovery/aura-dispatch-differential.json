@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 65690,
+  "differences": [],
+  "scope": "Original native and Java Aura.updateRotation. Constructor, sensors and strategy dependencies substituted with deterministic recorders; native smooth/HVH dependencies rebound only after initialization in isolated JVM. Checks guards, Elytra priority/resolver gates, pursuit geometry/cache and all mode dispatch branches. Does not validate dependencies themselves or game runtime."
+}

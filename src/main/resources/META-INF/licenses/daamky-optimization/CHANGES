@@ -1,0 +1,4 @@
+Daamky adaptation of ZakoOpt 1.0.2 for Fabric Minecraft 26.3.
+Moved to klodovka.klaifmvp.optimization. Replaced standalone configuration and GUI with Optimization module settings.
+Adapted RenderPearl/OpenGL APIs; backend-independent skin copies and HUD targets; added cache/resource lifetime cleanup.
+Original source reference: provided zakoopt-1.0.2+26.2.jar.

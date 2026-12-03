@@ -1,0 +1,524 @@
+[
+  {
+    "owner": "klodovka/klaifmvp/wi",
+    "semantic_owner": "klodovka/klaifmvp/friend/FriendManager",
+    "name": "add",
+    "descriptor": "(Ljava/lang/String;)Z",
+    "flags": 289,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/friends-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/wi",
+    "semantic_owner": "klodovka/klaifmvp/friend/FriendManager",
+    "name": "initialize",
+    "descriptor": "()V",
+    "flags": 289,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/friends-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/wi",
+    "semantic_owner": "klodovka/klaifmvp/friend/FriendManager",
+    "name": "remove",
+    "descriptor": "(Ljava/lang/String;)Z",
+    "flags": 289,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/friends-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/zh",
+    "semantic_owner": "klodovka/klaifmvp/rotation/mode/NeuroRotation",
+    "name": "tick",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Z)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/neuro-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ze",
+    "semantic_owner": "klodovka/klaifmvp/rotation/mode/LegitRotation",
+    "name": "tick",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Z)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/legit-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/zb",
+    "semantic_owner": "klodovka/klaifmvp/rotation/mode/FunTimeRotation",
+    "name": "tick",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Z)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/funtime-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/b",
+    "semantic_owner": "klodovka/klaifmvp/DaamkyClient",
+    "name": "onShutdown",
+    "descriptor": "(Lklodovka/klaifmvp/ev;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/lifecycle-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/b",
+    "semantic_owner": "klodovka/klaifmvp/DaamkyClient",
+    "name": "onInitialize",
+    "descriptor": "()V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/lifecycle-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/b",
+    "semantic_owner": "klodovka/klaifmvp/DaamkyClient",
+    "name": "onClientStart",
+    "descriptor": "(Lklodovka/klaifmvp/er;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/lifecycle-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/b",
+    "semantic_owner": "klodovka/klaifmvp/DaamkyClient",
+    "name": "onWorldLeave",
+    "descriptor": "(Lklodovka/klaifmvp/ex;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/lifecycle-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/go",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/CriticalsModule",
+    "name": "allowsAuraCritical",
+    "descriptor": "(Lnet/minecraft/world/entity/player/Player;)Z",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ge",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AuraModule",
+    "name": "updateSmoothRotation",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/phys/Vec3;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/aura-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ge",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AuraModule",
+    "name": "updateRotation",
+    "descriptor": "()V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/aura-dispatch-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ge",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AuraModule",
+    "name": "fastRotation",
+    "descriptor": "(FF)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/aura-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ge",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AuraModule",
+    "name": "updateHVHRotation",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/phys/Vec3;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/aura-rotation-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ga",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AntiBotModule",
+    "name": "reallyWorldMode",
+    "descriptor": "(Lnet/minecraft/client/Minecraft;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/antibot-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ga",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AntiBotModule",
+    "name": "onGameTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/antibot-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ga",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AntiBotModule",
+    "name": "matrixMode",
+    "descriptor": "(Lnet/minecraft/client/Minecraft;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/antibot-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ga",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AntiBotModule",
+    "name": "divineMode",
+    "descriptor": "(Lnet/minecraft/client/Minecraft;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/antibot-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ga",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/AntiBotModule",
+    "name": "onPacketReceive",
+    "descriptor": "(Lklodovka/klaifmvp/ey;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/antibot-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/fv",
+    "semantic_owner": "klodovka/klaifmvp/module/ModuleManager",
+    "name": "initialize",
+    "descriptor": "()V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/registry-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/hj",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/TargetPearlModule",
+    "name": "finishThrowRotation",
+    "descriptor": "()V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/pearl-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/hj",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/TargetPearlModule",
+    "name": "tryThrow",
+    "descriptor": "()V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/pearl-throw-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/hj",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/TargetPearlModule",
+    "name": "onPlayerTick",
+    "descriptor": "(Lklodovka/klaifmvp/ej;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/pearl-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/hj",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/combat/TargetPearlModule",
+    "name": "onPacketReceive",
+    "descriptor": "(Lklodovka/klaifmvp/ey;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/pearl-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kw",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/WaterSpeedModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kl",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/SpeedModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kl",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/SpeedModule",
+    "name": "handleHolyworld",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)V",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kl",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/SpeedModule",
+    "name": "consumeExtraTick",
+    "descriptor": "()Z",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ko",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/StrafeModule",
+    "name": "movementYaw",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/phys/Vec2;)F",
+    "flags": 264,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ko",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/StrafeModule",
+    "name": "targetStrafeYaw",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/entity/LivingEntity;)F",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ko",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/StrafeModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ko",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/StrafeModule",
+    "name": "baseSpeed",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)D",
+    "flags": 264,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kn",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/SprintModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ke",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/NoClipModule",
+    "name": "hasSolidBlocks",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/phys/AABB;)Z",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ke",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/NoClipModule",
+    "name": "isNoClipActive",
+    "descriptor": "()Z",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ke",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/NoClipModule",
+    "name": "isReallyWorldFlyActive",
+    "descriptor": "()Z",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ke",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/NoClipModule",
+    "name": "getNetworkYaw",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)F",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/ka",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/ElytraMotionModule",
+    "name": "shouldStop",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)Z",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kc",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/GuiMoveModule",
+    "name": "onPacketSend",
+    "descriptor": "(Lklodovka/klaifmvp/ez;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kc",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/GuiMoveModule",
+    "name": "screenInput",
+    "descriptor": "()Lnet/minecraft/world/entity/player/Input;",
+    "flags": 265,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/kc",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/GuiMoveModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jx",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AutoJumpModule",
+    "name": "hasNegativeEffects",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)Z",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jx",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AutoJumpModule",
+    "name": "onTick",
+    "descriptor": "(Lklodovka/klaifmvp/eh;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jx",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AutoJumpModule",
+    "name": "shouldJumpForAura",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)Z",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jx",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AutoJumpModule",
+    "name": "shouldJumpForNegativeEffects",
+    "descriptor": "(Lnet/minecraft/client/player/LocalPlayer;)Z",
+    "flags": 258,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jw",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AirStuckModule",
+    "name": "onPlayerTick",
+    "descriptor": "(Lklodovka/klaifmvp/ej;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/airstuck-tick-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jw",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AirStuckModule",
+    "name": "getKillAuraDistance",
+    "descriptor": "()F",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/jw",
+    "semantic_owner": "klodovka/klaifmvp/module/impl/movement/AirStuckModule",
+    "name": "onMotion",
+    "descriptor": "(Lklodovka/klaifmvp/fc;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/algorithm-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/af",
+    "semantic_owner": "klodovka/klaifmvp/command/CommandManager",
+    "name": "setPrefix",
+    "descriptor": "(Ljava/lang/String;)V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/commands-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/af",
+    "semantic_owner": "klodovka/klaifmvp/command/CommandManager",
+    "name": "initialize",
+    "descriptor": "()V",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/commands-differential.json"
+  },
+  {
+    "owner": "klodovka/klaifmvp/af",
+    "semantic_owner": "klodovka/klaifmvp/command/CommandManager",
+    "name": "handleChat",
+    "descriptor": "(Ljava/lang/String;)Z",
+    "flags": 257,
+    "status": "ported-java-differential-pass",
+    "evidence": "recovery/commands-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/User",
+    "semantic_owner": "klodovka/klaifmvp/profile/UserProfile",
+    "name": "getUsername",
+    "descriptor": "()Ljava/lang/String;",
+    "flags": 258,
+    "status": "ported-local-fixture-differential-pass",
+    "evidence": "recovery/profile-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/User",
+    "semantic_owner": "klodovka/klaifmvp/profile/UserProfile",
+    "name": "getHwid",
+    "descriptor": "()Ljava/lang/String;",
+    "flags": 258,
+    "status": "ported-local-fixture-differential-pass",
+    "evidence": "recovery/profile-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/User",
+    "semantic_owner": "klodovka/klaifmvp/profile/UserProfile",
+    "name": "getRole",
+    "descriptor": "()Ljava/lang/String;",
+    "flags": 258,
+    "status": "ported-local-fixture-differential-pass",
+    "evidence": "recovery/profile-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/User",
+    "semantic_owner": "klodovka/klaifmvp/profile/UserProfile",
+    "name": "getUid",
+    "descriptor": "()Ljava/lang/String;",
+    "flags": 258,
+    "status": "ported-local-fixture-differential-pass",
+    "evidence": "recovery/profile-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/User",
+    "semantic_owner": "klodovka/klaifmvp/profile/UserProfile",
+    "name": "getSubsTime",
+    "descriptor": "()Ljava/lang/String;",
+    "flags": 258,
+    "status": "ported-local-fixture-differential-pass",
+    "evidence": "recovery/profile-differential.json"
+  },
+  {
+    "owner": "com/adl/nativeprotect/NativeLoader",
+    "semantic_owner": "com/adl/nativeprotect/NativeLoader",
+    "name": "adl_e0_951baace608f3cc015f1fcf3",
+    "descriptor": "(Ljava/lang/String;Ljava/lang/Class;I)Ljava/lang/String;",
+    "flags": 266,
+    "status": "removed-obsolete-infrastructure",
+    "evidence": "Gradle verifyJavaOnlyRecovery: no native methods or protection references in client bytecode"
+  }
+]

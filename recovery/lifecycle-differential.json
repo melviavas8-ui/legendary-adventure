@@ -1,0 +1,5 @@
+{
+  "equal": true,
+  "calls": 40,
+  "scope": "Lifecycle startup/start/world-leave/shutdown call order with recording dependencies; no game runtime claim."
+}

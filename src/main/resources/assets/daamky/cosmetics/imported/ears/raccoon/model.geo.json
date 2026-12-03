@@ -1,0 +1,157 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.furry.ears.raccoon",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "ear_left",
+          "pivot": [
+            2.55,
+            31.383664,
+            -0.15
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                1.0763,
+                31.610719,
+                -0.704808
+              ],
+              "size": [
+                3.1,
+                4.8,
+                1.4
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "pivot": [
+                1.5413,
+                31.610719,
+                0.295192
+              ],
+              "rotation": [
+                -8,
+                8,
+                15
+              ]
+            },
+            {
+              "origin": [
+                1.5263,
+                31.910719,
+                -1.254808
+              ],
+              "size": [
+                2.2,
+                3.6,
+                0.7
+              ],
+              "uv": [
+                32,
+                0
+              ],
+              "pivot": [
+                1.5413,
+                31.610719,
+                0.295192
+              ],
+              "rotation": [
+                -8,
+                8,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ear_right",
+          "pivot": [
+            -2.55,
+            31.383664,
+            -0.15
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -4.1763,
+                31.610719,
+                -0.704808
+              ],
+              "size": [
+                3.1,
+                4.8,
+                1.4
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "pivot": [
+                -1.5413,
+                31.610719,
+                0.295192
+              ],
+              "rotation": [
+                -8,
+                -8,
+                -15
+              ],
+              "mirror": true
+            },
+            {
+              "origin": [
+                -3.7263,
+                31.910719,
+                -1.254808
+              ],
+              "size": [
+                2.2,
+                3.6,
+                0.7
+              ],
+              "uv": [
+                32,
+                0
+              ],
+              "pivot": [
+                -1.5413,
+                31.610719,
+                0.295192
+              ],
+              "rotation": [
+                -8,
+                -8,
+                -15
+              ],
+              "mirror": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

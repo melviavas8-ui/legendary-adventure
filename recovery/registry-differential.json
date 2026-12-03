@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 261,
+  "registeredModules": 129,
+  "scope": "Native/Java module constructors and registration order, configuration load position, shutdown/initialized flags, repeat initialization; constructors replaced and register sink recorded; no module functionality claim."
+}

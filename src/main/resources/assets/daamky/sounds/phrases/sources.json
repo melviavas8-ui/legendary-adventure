@@ -1,0 +1,70 @@
+[
+  {
+    "id": "king",
+    "source": "https://www.myinstants.com/en/instant/korolia-ne-ubit-81789/",
+    "source_range_seconds": [
+      0,
+      1.4
+    ],
+    "duration_seconds": 1.4,
+    "sha256": "2658bfb5b890684e617ef6c060dd49ee92caea75600e8820936bcd283d4e148c"
+  },
+  {
+    "id": "kiss",
+    "source": "https://www.myinstants.com/en/instant/kisi-kisi-miau-miau-22005/",
+    "source_range_seconds": [
+      0,
+      3.048
+    ],
+    "duration_seconds": 2.998667,
+    "sha256": "074f15b0472ad3827f66a21fd85555549300d666c3b922f37f8e34d74ff877e1"
+  },
+  {
+    "id": "pepe",
+    "source": "https://memesoundeffects.com/pepe-shneyne-fa/",
+    "source_range_seconds": [
+      0,
+      4.85
+    ],
+    "duration_seconds": 4.85,
+    "sha256": "7d835c55ff73c21860e97317910a0d770461568fa293ff9754eadbfcece6b799"
+  },
+  {
+    "id": "tralala",
+    "source": "https://memesoundeffects.com/tralalero-tralala-meme-sound/",
+    "source_range_seconds": [
+      0.45,
+      2.18
+    ],
+    "duration_seconds": 1.73,
+    "sha256": "effc834d1c9319ff185d7277e94cb9e728d6b8495da835754a4c1e2684110706"
+  },
+  {
+    "id": "sahur",
+    "source": "https://memesoundeffects.com/tung-tung-tung-sahur/",
+    "source_range_seconds": [
+      2.45,
+      3.9
+    ],
+    "duration_seconds": 1.45,
+    "sha256": "109854b86684242a91aaa66160071add10260bd5de3b89449f54a98bf8e95f98"
+  },
+  {
+    "id": "old_god_here",
+    "source": "staryi-bog-zdes_t1cKz9n.mp3",
+    "duration_seconds": 10.097167,
+    "sha256": "dce654dd48fe050321667205bfea9cb3490bc2f5c8e67fdf4a0fb0f3a3688346"
+  },
+  {
+    "id": "old_god_balls",
+    "source": "staryi-bog-slomal-iaichki.mp3",
+    "duration_seconds": 4.92,
+    "sha256": "a7c3f4bc79a89a1bf1ed8d5ab3856d697dd83692c2e49b80633227d38b263c96"
+  },
+  {
+    "id": "old_god_shut_up",
+    "source": "staryi-bog-da-zakroi-svoio.mp3",
+    "duration_seconds": 5.524917,
+    "sha256": "a1631b9a84885eb50ebc33e0a66f826f2b8f5f8e99d8bd874a6246631ec54983"
+  }
+]

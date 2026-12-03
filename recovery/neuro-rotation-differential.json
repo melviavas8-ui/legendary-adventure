@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 46080,
+  "differences": [],
+  "scope": "Original native and Java zh.tick. Constructor replaced; deterministic model repository/error curve and recording sampler. Checks geometry, tick deduplication, reset, model/target identity initialization, sampler arguments and conditional rotation application. Random fraction validated in [0,1); model inference and game runtime not covered."
+}

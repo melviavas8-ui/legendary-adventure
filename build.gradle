@@ -1,0 +1,241 @@
+plugins {
+    id 'java'
+}
+
+group = 'klodovka.klaifmvp'
+version = '1.0-recovered'
+description = 'daamky src by t.me/pasterplace'
+
+base {
+    archivesName = 'daamky-recovered'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+def nestedOutput = layout.buildDirectory.dir('nested-libraries')
+def compileGame = layout.buildDirectory.file('minecraft-compile-access.jar')
+def accessTools = layout.buildDirectory.dir('access-tools')
+tasks.register('compileAccessTools', JavaCompile) {
+    source = files('recovery/tools/PrepareMinecraftAccess.java', 'recovery/tools/VerifyMinecraftAccess.java', 'recovery/tools/EnumOrderInventory.java', 'recovery/tools/VerifyJavaOnlyRecovery.java', 'recovery/tools/VerifyStaticInitialization.java', 'recovery/tools/VerifyProjectMetadata.java')
+    classpath = fileTree('compile-libs') { include 'asm-*.jar', '2.jar', 'gson-*.jar' }
+    destinationDirectory = accessTools
+    options.release = 25
+}
+tasks.register('prepareCompileGame', JavaExec) {
+    dependsOn tasks.named('compileAccessTools')
+    inputs.file('compile-libs/minecraft-26.3.jar')
+    inputs.file('src/main/resources/daamky.accesswidener')
+    outputs.file(compileGame)
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'asm-*.jar', '2.jar' }
+    mainClass = 'PrepareMinecraftAccess'
+    args file('compile-libs/minecraft-26.3.jar').absolutePath, compileGame.get().asFile.absolutePath, file('src/main/resources/daamky.accesswidener').absolutePath
+}
+tasks.register('verifyMinecraftAccess', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('prepareCompileGame')
+    inputs.file(compileGame)
+    inputs.file('src/main/resources/daamky.accesswidener')
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'asm-*.jar' }
+    mainClass = 'VerifyMinecraftAccess'
+    args compileGame.get().asFile.absolutePath, file('src/main/resources/daamky.accesswidener').absolutePath
+}
+
+tasks.register('extractNestedLibraries') {
+    inputs.files(fileTree('src/main/resources/META-INF/jars') { include '*.jar' }, fileTree('compile-libs') { include '*.jar' })
+    outputs.dir(nestedOutput)
+    doLast {
+        File output = nestedOutput.get().asFile
+        output.mkdirs()
+        Set<String> seen = new HashSet<>()
+        Closure unpack
+        unpack = { byte[] bytes, String name ->
+            String hash = java.security.MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+            if (!seen.add(hash)) return
+            new java.util.zip.ZipInputStream(new ByteArrayInputStream(bytes)).withCloseable { zip ->
+                java.util.zip.ZipEntry entry
+                while ((entry = zip.nextEntry) != null) {
+                    if (!entry.directory && entry.name.endsWith('.jar')) {
+                        byte[] nested = zip.readAllBytes()
+                        String fileName = entry.name.tokenize('/').last()
+                        new File(output, hash.substring(0, 12) + '-' + fileName).bytes = nested
+                        unpack(nested, fileName)
+                    }
+                }
+            }
+        }
+        inputs.files.files.each { unpack(it.bytes, it.name) }
+    }
+}
+
+dependencies {
+    compileOnly fileTree('compile-libs') { include '*.jar'; exclude 'minecraft-26.3.jar' }
+    compileOnly files(compileGame)
+    compileOnly fileTree('src/main/resources/META-INF/jars') { include '*.jar' }
+    compileOnly files(nestedOutput)
+    compileOnly fileTree(nestedOutput) { include '*.jar' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    if (name == 'compileJava') {
+        dependsOn tasks.named('extractNestedLibraries'), tasks.named('verifyMinecraftAccess')
+    }
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-proc:none', '-Xmaxerrs', '1000']
+}
+
+tasks.withType(Jar).configureEach {
+    exclude '**/*.before-*'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('writeCompileClasspath') {
+    inputs.files(configurations.compileClasspath)
+    dependsOn tasks.named('extractNestedLibraries'), tasks.named('prepareCompileGame')
+    outputs.file(layout.buildDirectory.file('compile-classpath.txt'))
+    doLast {
+        layout.buildDirectory.file('compile-classpath.txt').get().asFile.text = configurations.compileClasspath.asPath
+    }
+}
+
+tasks.named('compileJava') {
+    finalizedBy tasks.named('writeCompileClasspath')
+}
+
+tasks.register('verifyEnumOrder', JavaExec) {
+    group = 'verification'
+    description = 'Check recovered enum names and ordinals against measured original bytecode.'
+    dependsOn tasks.named('jar'), tasks.named('compileAccessTools')
+    inputs.file(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    inputs.file('recovery/native-analysis/enum-order-original.tsv')
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'asm-*.jar' }
+    mainClass = 'EnumOrderInventory'
+    doFirst {
+        args tasks.named('jar', Jar).get().archiveFile.get().asFile.absolutePath,
+            layout.buildDirectory.file('enum-order.tsv').get().asFile.absolutePath,
+            file('recovery/native-analysis/enum-order-original.tsv').absolutePath
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyEnumOrder')
+}
+
+tasks.register('verifyJavaOnlyRecovery', JavaExec) {
+    group = 'verification'
+    description = 'Reject final source delivery while native method bodies remain unrecovered.'
+    dependsOn tasks.named('jar'), tasks.named('compileAccessTools')
+    inputs.file(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'asm-*.jar' }
+    mainClass = 'VerifyJavaOnlyRecovery'
+    doFirst {
+        args tasks.named('jar', Jar).get().archiveFile.get().asFile.absolutePath
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyJavaOnlyRecovery')
+}
+
+tasks.register('verifyStaticInitialization', JavaExec) {
+    group = 'verification'
+    description = 'Verify the original relative initialization order of recovered static fields.'
+    dependsOn tasks.named('jar'), tasks.named('compileAccessTools')
+    inputs.file(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    inputs.file('recovery/native-analysis/static-order-original.tsv')
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'asm-*.jar' }
+    mainClass = 'VerifyStaticInitialization'
+    doFirst {
+        args tasks.named('jar', Jar).get().archiveFile.get().asFile.absolutePath,
+            file('recovery/native-analysis/static-order-original.tsv').absolutePath
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyStaticInitialization')
+}
+
+tasks.register('verifyProjectMetadata', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('jar'), tasks.named('compileAccessTools')
+    inputs.file(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    classpath = files(accessTools) + fileTree('compile-libs') { include 'gson-*.jar' }
+    mainClass = 'VerifyProjectMetadata'
+    doFirst { args tasks.named('jar', Jar).get().archiveFile.get().asFile.absolutePath }
+}
+
+tasks.named('check') { dependsOn tasks.named('verifyProjectMetadata') }
+
+def clientRun = layout.projectDirectory.dir('run')
+tasks.register('prepareClientRun') {
+    dependsOn tasks.named('jar')
+    inputs.file(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    doLast {
+        File run = clientRun.asFile
+        new File(run, 'mods').mkdirs()
+        copy {
+            from tasks.named('jar', Jar).get().archiveFile
+            from fileTree('compile-libs') { include 'fabric-api-*.jar', 'sodium-fabric-*.jar' }
+            into new File(run, 'mods')
+        }
+    }
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Launch Minecraft 26.3 with the recovered client in the isolated run directory.'
+    dependsOn tasks.named('prepareClientRun')
+    workingDir = clientRun.asFile
+    classpath = fileTree('compile-libs') {
+        include '*.jar'
+        exclude 'fabric-api-*.jar', 'sodium-fabric-*.jar', '*-natives-windows-arm64.jar', 'authlib-10.0.77-ely.1.jar', 'lombok-*.jar'
+    }
+    mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+    minHeapSize = '256m'
+    maxHeapSize = '1536m'
+    jvmArgs '--enable-native-access=ALL-UNNAMED', '-Dfabric.gameVersion=26.3'
+    doFirst {
+        File assets = file(providers.gradleProperty('assetsDir').getOrElse('run/assets'))
+        if (!new File(assets, 'indexes/26.json').isFile()) {
+            throw new GradleException('Minecraft assets missing: ' + assets + '. Supply -PassetsDir=<launcher assets directory containing indexes/26.json>.')
+        }
+        args '--username', providers.gradleProperty('clientUsername').getOrElse('DaamkyLocal'),
+            '--version', '26.3', '--gameDir', clientRun.asFile.absolutePath,
+            '--assetsDir', assets.absolutePath, '--assetIndex', '26',
+            '--accessToken', '0', '--userType', 'legacy', '--versionType', 'release',
+            '--width', '960', '--height', '540'
+    }
+}
+
+tasks.register('sourceZip', Zip) {
+    group = 'distribution'
+    description = 'Build the verified source-project archive requested for delivery.'
+    dependsOn tasks.named('build'), tasks.named('verifyJavaOnlyRecovery')
+    archiveFileName = 'daamky src by t.me_pasterplace.zip'
+    destinationDirectory = layout.projectDirectory.dir('dist')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    includeEmptyDirs = false
+    into('daamky src by t.me_pasterplace') {
+        from(layout.projectDirectory) {
+            include 'src/**', 'compile-libs/*.jar', 'gradle/**'
+            exclude '**/*.before-*'
+            include 'gradlew', 'gradlew.bat', 'build.gradle', 'settings.gradle', 'gradle.properties', 'README.md', '.gitignore'
+            include 'recovery/tools/PrepareMinecraftAccess.java', 'recovery/tools/VerifyMinecraftAccess.java', 'recovery/tools/EnumOrderInventory.java', 'recovery/tools/VerifyJavaOnlyRecovery.java'
+            include 'recovery/tools/VerifyStaticInitialization.java'
+            include 'recovery/tools/VerifyProjectMetadata.java'
+            include 'recovery/native-analysis/enum-order-original.tsv'
+            include 'recovery/native-analysis/static-order-original.tsv'
+            include 'recovery/progress.md', 'recovery/rename-plan.tsv', 'recovery/batches.md'
+            include 'recovery/native-methods.json', 'recovery/compile-libraries.json', 'recovery/sodium-compile-dependency.json'
+            include 'recovery/class-renames.json', 'recovery/source-symbol-renames.json', 'recovery/name-audit.json'
+            include 'recovery/verification.json'
+            include 'recovery/*-differential.json'
+        }
+    }
+}

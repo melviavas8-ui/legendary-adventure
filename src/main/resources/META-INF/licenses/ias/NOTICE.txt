@@ -1,0 +1,12 @@
+Microsoft authentication code adapted from In-Game Account Switcher.
+Copyright (C) 2015-2022 The_Fireplace; Copyright (C) 2021-2026 VidTu.
+https://github.com/The-Fireplace-Minecraft-Mods/In-Game-Account-Switcher
+Upstream revision: e2716598866b0aba93a595517b5225e88a9674b2
+License: LGPL-3.0-or-later (LGPL and GPL texts accompany this notice).
+
+Daamky changes: relocated packages, removed annotation dependencies, provided
+an isolated runtime adapter, omitted sensitive HTTP response bodies from errors.
+Device polling handles slow_down and expiry; secret-bearing records redact toString.
+The modified library sources are included at META-INF/sources/microsoft-auth.
+They can be recompiled separately and their classes replaced in the client JAR.
+No IAS mod, mod metadata, UI, entrypoints or mixins are included.

@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 40563,
+  "differences": [],
+  "scope": "Original native and recovered Java ze.tick. Constructor, point/noise/tempo/frame and mouse-output dependencies substituted with deterministic recorders; real reset/cancelMiss/approach helpers retained. Compares target reset, rotation handoff, call order, speed/smoothness/catchup math, velocity acceleration and overshoot, pitch toggle and output. Does not validate substituted sensor/noise methods or game runtime."
+}

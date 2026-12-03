@@ -1,0 +1,5 @@
+{
+  "equal": true,
+  "observations": 12417,
+  "scope": "TargetPearl finishThrowRotation, onPlayerTick decision/call order, onPacketReceive tracking; constructor replaced; tick throwing dependencies replaced by recording Java helpers and a post-initialization JNI binding in isolated JVMs; past/future clock cases and deterministic game dependencies; no trajectory, throw execution or game-runtime claim."
+}

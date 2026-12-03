@@ -1,0 +1,33 @@
+{
+  "version": "mc26.3-0.9.2-fabric",
+  "url": "https://cdn.modrinth.com/data/AANobbMI/versions/bAZQdGpg/sodium-fabric-0.9.2%2Bmc26.3.jar",
+  "sha256": "87a5bb39f7e6e41106e77f122f82fc93f9d3bc0b6ebcb746b314172a446a287a",
+  "sha512": "f3f260f204b8ce5e8777c2c73f537956755ec61f3817b0b78b5e5568e8aa40f14891f146475075109747665c7c88a45ca0ca9a8df3c68d79c58ecdaa8d8c4b93",
+  "scope": "compile-only; verified required of/tryOf/push names",
+  "methods": [
+    [
+      "canUseIntrinsics",
+      "()Z"
+    ],
+    [
+      "copyInto",
+      "(Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;Lorg/lwjgl/system/MemoryStack;JILcom/mojang/renderpearl/api/vertex/VertexFormat;)V"
+    ],
+    [
+      "createUnsupportedVertexConsumerThrowable",
+      "(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Ljava/lang/RuntimeException;"
+    ],
+    [
+      "of",
+      "(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;"
+    ],
+    [
+      "push",
+      "(Lorg/lwjgl/system/MemoryStack;JILcom/mojang/renderpearl/api/vertex/VertexFormat;)V"
+    ],
+    [
+      "tryOf",
+      "(Lcom/mojang/blaze3d/vertex/VertexConsumer;)Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;"
+    ]
+  ]
+}

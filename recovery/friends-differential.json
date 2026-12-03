@@ -1,0 +1,16 @@
+{
+  "observations": 15,
+  "equal": true,
+  "native": "friends-native.json",
+  "java": "friends-java.json",
+  "coverage": [
+    "initialize once/twice",
+    "invalid names",
+    "trimming",
+    "duplicate case folding",
+    "add/remove",
+    "entry data",
+    "revision changes"
+  ],
+  "runtime": "Separate stock Java 25 processes, isolated working directories; no target process access"
+}

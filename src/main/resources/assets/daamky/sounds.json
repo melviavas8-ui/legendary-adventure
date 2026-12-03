@@ -1,0 +1,212 @@
+{
+  "toggle": {
+    "sounds": [
+      {
+        "name": "daamky:toggle",
+        "stream": false
+      }
+    ]
+  },
+  "dance.mogu": {
+    "sounds": [
+      {
+        "name": "daamky:dances/mogu",
+        "preload": true,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dance.six_seven": {
+    "sounds": [
+      {
+        "name": "daamky:dances/six_seven",
+        "preload": true,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dance.floss": {
+    "sounds": [
+      {
+        "name": "daamky:dances/floss",
+        "preload": true,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.king": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/king",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.kiss": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/kiss",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.pepe": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/pepe",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.tralala": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/tralala",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.sahur": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/sahur",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.old_god_here": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/old_god_here",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.old_god_balls": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/old_god_balls",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "phrase.old_god_shut_up": {
+    "sounds": [
+      {
+        "name": "daamky:phrases/old_god_shut_up",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "irc.message": {
+    "sounds": [
+      {
+        "name": "daamky:irc/message",
+        "stream": false,
+        "preload": true
+      }
+    ]
+  },
+  "dance.chekuntsov": {
+    "sounds": [
+      {
+        "name": "daamky:dances/chekuntsov",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dance.backflip": {
+    "sounds": [
+      {
+        "name": "daamky:dances/backflip",
+        "preload": true,
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "storm.thunder_1": {
+    "sounds": [
+      {
+        "name": "daamky:storm/thunder_1",
+        "stream": false,
+        "preload": true,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "storm.thunder_2": {
+    "sounds": [
+      {
+        "name": "daamky:storm/thunder_2",
+        "stream": false,
+        "preload": true,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "storm.thunder_3": {
+    "sounds": [
+      {
+        "name": "daamky:storm/thunder_3",
+        "stream": false,
+        "preload": true,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "storm.thunder_4": {
+    "sounds": [
+      {
+        "name": "daamky:storm/thunder_4",
+        "stream": false,
+        "preload": true,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "storm.rain": {
+    "sounds": [
+      {
+        "name": "daamky:storm/rain_loop",
+        "stream": true
+      }
+    ]
+  },
+  "prank": {
+    "sounds": [
+      {
+        "name": "daamky:prank",
+        "stream": false
+      }
+    ]
+  },
+  "prank.noticed": {
+    "sounds": [
+      {
+        "name": "daamky:pranks/noticed",
+        "stream": true
+      }
+    ]
+  },
+  "prank.tushonka": {
+    "sounds": [
+      {
+        "name": "daamky:pranks/tushonka",
+        "stream": true
+      }
+    ]
+  }
+}

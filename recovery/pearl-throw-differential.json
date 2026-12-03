@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 34664,
+  "differences": [],
+  "scope": "Original native and recovered Java TargetPearl.tryThrow; replaced constructors and deterministic canThrow/updateTargetPearl/canFollowPearl/calculateYawPitch/simulateTrajectory/findAnyWorkingRotation/hasObstacleBetween/applyThrowRotation dependencies. Checks call order, both fallback passes, finite distance/height/error boundaries, NaN error, cooldown windows, short arrays and output fields. Does not prove trajectory physics, throw execution or game runtime."
+}

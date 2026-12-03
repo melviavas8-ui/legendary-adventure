@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 74460,
+  "differences": [],
+  "scope": "Native/Java zb.tick, replaced constructor and target-angle/timeSinceAttack sensors; deterministic ThreadLocalRandom.nextDouble variants in isolated JVM only. Real history/noise math, helper operations and state fields retained. Game runtime unverified."
+}

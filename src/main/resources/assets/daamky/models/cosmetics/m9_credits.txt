@@ -1,0 +1,16 @@
+M9 Bayonet knife
+Model, UVs and PBR textures by Michael Karel.
+https://sketchfab.com/3d-models/m9-bayonet-knife-eb61a59f65e449d2a2eabbaef76a4a43
+https://skfb.ly/6BY6P
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Asset obtained from the publicly distributed, attributed copy in Defy:
+https://github.com/openfw-game/defy/blob/d33cef14f47b054845f9f447249dfd412a51163b/assets/weapons/m9_bayonet_knife.glb
+Original GLB SHA256:
+01E69AED6CD100A24971C94F324215D903EB85500EEF46F952E8987F0890431C
+
+Minecraft integration changes: axis rotation, scale and grip origin; binary mesh encoding;
+original embedded textures extracted unchanged; optional material tint finishes;
+integration with Minecraft first-person hand and cosmetic animations.
+No endorsement by the model author is implied.

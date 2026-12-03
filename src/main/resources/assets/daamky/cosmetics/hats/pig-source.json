@@ -1,0 +1,10 @@
+{
+  "source": "User-supplied cosmetics/56/model.json",
+  "headOriginOffsetPixels": -8,
+  "textureAnimation": {
+    "frameCount": 15,
+    "frameHeight": 64,
+    "totalHeight": 960,
+    "frameTime": 3
+  }
+}

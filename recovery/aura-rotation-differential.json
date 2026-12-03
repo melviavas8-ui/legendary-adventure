@@ -1,0 +1,6 @@
+{
+  "equal": true,
+  "observations": 45837,
+  "differences": [],
+  "scope": "Original native and recovered Java Aura.fastRotation/updateSmoothRotation/updateHVHRotation. Replaced constructor, random source, visibleAimPoint and getGCDValue with deterministic sensors; recorded rotation dependency. Compares guards, server-rotation decisions, target geometry, wrapping/clamping/noise, mouse quantization, HVH tick deduplication, ownership, nonfinite fastRotation inputs. Asserts successful rotation paths and rejects linkage errors. No game runtime claim."
+}

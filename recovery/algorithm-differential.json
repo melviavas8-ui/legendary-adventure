@@ -1,0 +1,5 @@
+{
+  "equal": true,
+  "observations": 32264,
+  "scope": "AutoJump, NoClip, Sprint, WaterSpeed, all four Strafe native methods, Criticals allowsAuraCritical, ElytraMotion shouldStop, all three GuiMove methods and AirStuck getKillAuraDistance/onMotion and all three Speed methods native/Java branches with deterministic game dependencies; constructors and named dependency sensors (including GuiMove isKeyDown -> KeyMapping.isDown and AirStuck isFrozen) replaced; partial Java class native-loader-only initializer removed; no game-runtime claim."
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "daamky",
+  "version": "1.0-SNAPSHOT",
+  "name": "Daamky",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/daamky/textures/gui/tray_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "preLaunch": [
+      "klodovka.klaifmvp.bootstrap.DaamkyPreLaunch"
+    ],
+    "main": [
+      "klodovka.klaifmvp.DaamkyClient"
+    ],
+    "client": []
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/Emojiful-Fabric-26.3-5.3.2-daamky1.jar"
+    },
+    {
+      "file": "META-INF/jars/ImmediatelyFast-Fabric-1.17.1+26.3.jar"
+    },
+    {
+      "file": "META-INF/jars/appleskin-fabric-mc26.3-3.0.10.jar"
+    },
+    {
+      "file": "META-INF/jars/baritone-api-fabric-1.20.0.jar"
+    },
+    {
+      "file": "META-INF/jars/baritone-fabric-1.15.0-helikon.26.3.0-daamky1.jar"
+    },
+    {
+      "file": "META-INF/jars/baritone-fabric-1.15.0-helikon.26.3.0-daamky2.jar"
+    },
+    {
+      "file": "META-INF/jars/baritone-fabric-1.15.0-helikon.26.3.0-daamky3.jar"
+    },
+    {
+      "file": "META-INF/jars/entityculling-fabric-1.11.2-mc26.3.jar"
+    },
+    {
+      "file": "META-INF/jars/ferritecore-9.0.0-fabric.jar"
+    },
+    {
+      "file": "META-INF/jars/holdmyitems-5.1.1+26.3-daamky1.jar"
+    },
+    {
+      "file": "META-INF/jars/lithium-fabric-0.26.1+mc26.3.jar"
+    },
+    {
+      "file": "META-INF/jars/modmenu-21.0.0-beta.1.jar"
+    },
+    {
+      "file": "META-INF/jars/cloth-config-26.3.159+fabric.jar"
+    },
+    {
+      "file": "META-INF/jars/jsvg-2.1.0.jar"
+    }
+  ],
+  "mixins": [
+    "daamky.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "26.3"
+  },
+  "accessWidener": "daamky.accesswidener"
+}

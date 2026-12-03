@@ -1,0 +1,5 @@
+{
+  "equal": true,
+  "observations": 62856,
+  "scope": "All five AntiBot native/Java bodies, real Java helpers and deferred callbacks; constructor replaced, deterministic game dependencies; no game-runtime claim."
+}

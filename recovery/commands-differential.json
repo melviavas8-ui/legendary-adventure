@@ -1,0 +1,5 @@
+{
+  "equal": true,
+  "observations": 112,
+  "scope": "Command registration order, repeated initialization, prefix normalization, chat dispatch and exception paths; deterministic dependency fixtures; no game-runtime claim."
+}

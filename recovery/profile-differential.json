@@ -1,0 +1,7 @@
+{
+  "equal": true,
+  "fields_compared": 9,
+  "scope": "Explicit local standalone profile fixture; matched original fixture DLL getters and public profile behavior",
+  "native": "profile-native.json",
+  "java": "profile-java.json"
+}
