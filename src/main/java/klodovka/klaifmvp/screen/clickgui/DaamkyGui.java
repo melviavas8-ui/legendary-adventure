@@ -30,7 +30,6 @@ import klodovka.klaifmvp.module.Module;
 import klodovka.klaifmvp.module.ModuleManager;
 import klodovka.klaifmvp.module.impl.misc.AutoBuyModule;
 import klodovka.klaifmvp.module.impl.misc.ClickGUIModule;
-import klodovka.klaifmvp.module.impl.visual.CosmeticsModule;
 import klodovka.klaifmvp.profile.UserProfile;
 import klodovka.klaifmvp.render.AccentColors;
 import klodovka.klaifmvp.render.RenderContext;
@@ -185,9 +184,10 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
 
     private static final String[] AUTO_BUY_MORE = new String[] { "Расходники", "Оружие & Инструменты", "Разное" };
 
-    private final ModuleSearch featureIndex = new ModuleSearch(var0 -> var0.getCategory()
-        .ordinal(), var0 -> ModuleManager.isShownInMenu(var0) && 
-        !(var0 instanceof CosmeticsModule));
+    private final ModuleSearch featureIndex = new ModuleSearch(
+        var0 -> var0.getCategory().ordinal(),
+        ModuleManager::isShownInMenu
+    );
 
     private float autoBuyContent;
 
@@ -278,6 +278,10 @@ public final class DaamkyGui implements GuiEventListener, ClickGuiSurface {
 
     public void openAutoBuyPage() {
         this.switchPage(AUTO_BUY);
+    }
+
+    public void openCosmeticsPage() {
+        this.switchPage(COSMETICS);
     }
 
     @Override

@@ -66,6 +66,20 @@ public final class ClickGuiManager {
         }
     }
 
+    public static void openCosmetics(Minecraft client) {
+        if (!UnhookState.isActive() && client.level != null && client.player != null) {
+            DaamkyGui gui = daamkyGui();
+            if (open) {
+                if (GUI != gui) {
+                    if (GUI != null) GUI.release();
+                    GUI = gui;
+                    GUI.opening();
+                }
+            } else openSurface(client, gui);
+            gui.openCosmeticsPage();
+        }
+    }
+
     public static void discardViewModel() {
         editorSuspended = false;
         if (GUI != null) GUI.release();

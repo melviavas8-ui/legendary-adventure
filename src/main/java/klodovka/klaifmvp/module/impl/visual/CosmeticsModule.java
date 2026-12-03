@@ -6,9 +6,12 @@ import klodovka.klaifmvp.cosmetic.CosmeticLabels;
 import klodovka.klaifmvp.module.Module;
 import klodovka.klaifmvp.module.ModuleCategory;
 import klodovka.klaifmvp.module.ModuleManager;
+import klodovka.klaifmvp.screen.clickgui.ClickGuiManager;
 import klodovka.klaifmvp.setting.BooleanSetting;
+import klodovka.klaifmvp.setting.ButtonSetting;
 import klodovka.klaifmvp.setting.ModeSetting;
 import klodovka.klaifmvp.setting.NumberSetting;
+import net.minecraft.client.Minecraft;
 
 public final class CosmeticsModule extends Module {
 
@@ -17,6 +20,8 @@ public final class CosmeticsModule extends Module {
     private final Map<String, ModeSetting> selections;
 
     public final NumberSetting hatSize;
+
+    public final ButtonSetting openMenu;
 
     public final NumberSetting wingSize;
 
@@ -47,6 +52,11 @@ public final class CosmeticsModule extends Module {
 
     public CosmeticsModule() {
         super("Cosmetics", "Крылья, шляпы, маски, питомцы, уши и плащи", ModuleCategory.VISUAL, -1);
+        this.openMenu = this.register(new ButtonSetting(
+            "Открыть косметику",
+            "Открыть",
+            () -> ClickGuiManager.openCosmetics(Minecraft.getInstance())
+        ).fullWidth());
         this.selections = new LinkedHashMap<>();
         this.choices = new LinkedHashMap<>();
         this.showOnFriends = this.register(new BooleanSetting("На друзей", true).configKey("cosmetics.showOnFriends"));
